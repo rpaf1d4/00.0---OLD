@@ -1,0 +1,45 @@
+{
+  "Workflows": [
+    {
+      "Path": null,
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": null,
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Main.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "DataEnd&Sequence_1",
+        "DataStart&Sequence_1",
+        "Delay&Sequence_1",
+        "Delay02&Sequence_1",
+        "Matriz&Sequence_1",
+        "Canoas&Sequence_1",
+        "Pantano&Sequence_1",
+        "fidagran&Sequence_1",
+        "DomFeliciano&Sequence_1",
+        "Venancio&Sequence_1",
+        "Julio&Sequence_1",
+        "gigantinho&Sequence_1",
+        "Invicta&Sequence_1"
+      ],
+      "ArgumentsSectionElementsOrder": [],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Processo.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": [
+        "DataInicial",
+        "DataFinal"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    }
+  ]
+}

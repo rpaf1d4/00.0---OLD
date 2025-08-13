@@ -1,0 +1,42 @@
+{
+  "Workflows": [
+    {
+      "Path": null,
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": null,
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Main.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "valueBD&Sequence_3",
+        "Data&Sequence_3",
+        "Hora&Sequence_3",
+        "Origem&Sequence_3",
+        "Responsavel&Sequence_3",
+        "Encarregado&Sequence_3",
+        "Densidade&Sequence_3",
+        "Indisponivel&Sequence_3",
+        "Altura&Sequence_3",
+        "NumFuros&Sequence_3",
+        "Afastamento&Sequence_3",
+        "Espacamento&Sequence_3",
+        "Esteril&Sequence_3",
+        "Obs&Sequence_3",
+        "Arquivo&Sequence_3",
+        "Linha&Sequence_4",
+        "Registro&Sequence_4",
+        "C2&Sequence_11",
+        "C3&Sequence_11",
+        "C1&Sequence_11",
+        "res&Sequence_11"
+      ],
+      "ArgumentsSectionElementsOrder": [],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    }
+  ]
+}

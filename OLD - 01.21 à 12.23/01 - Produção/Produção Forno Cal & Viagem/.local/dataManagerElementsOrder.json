@@ -1,0 +1,128 @@
+{
+  "Workflows": [
+    {
+      "Path": null,
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": null,
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Main.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "MsgBox01&Sequence_1",
+        "HrInicioAll&Sequence_1",
+        "Iniciar&Sequence_1",
+        "ViagemBritagem&Sequence_1",
+        "ViagemBritCal&Sequence_1",
+        "ProducaoCal&Sequence_1",
+        "User&Sequence_3",
+        "Pass&Sequence_3",
+        "HrFinalAll&Sequence_9"
+      ],
+      "ArgumentsSectionElementsOrder": [],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Cal - Forno Cal/Produção Forno Cal.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "ValueBD&Sequence_1",
+        "Fct&Sequence_1",
+        "Key&Sequence_1",
+        "_1_HrFinal&Sequence_1",
+        "_1_HrInicio&Sequence_1",
+        "Evento1&Sequence_1",
+        "Arquivo&Sequence_1",
+        "Operador&Sequence_11",
+        "Equipamento&Sequence_11",
+        "Encarregado&Sequence_11",
+        "DataInicial&Sequence_11",
+        "HoraInicial&Sequence_11",
+        "DataFinal&Sequence_11",
+        "HoraFinal&Sequence_11",
+        "Configuracao&Sequence_11",
+        "HorimetroFinal&Sequence_11",
+        "Referencia&Sequence_11",
+        "Res&Sequence_11",
+        "cID&Sequence_11",
+        "cRef&Sequence_11",
+        "ID&Sequence_11",
+        "IntContador&Sequence_41"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "ID",
+        "Ref"
+      ],
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Cal - Viagem Pedra Cal/Viagem Forno Cal.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "Equipamento&Sequence_2",
+        "Origem&Sequence_2",
+        "Equip&Sequence_2",
+        "Produto&Sequence_2",
+        "Quantidade&Sequence_2",
+        "DataInicio&Sequence_2",
+        "DataFinal&Sequence_2",
+        "Operador&Sequence_2",
+        "Peso&Sequence_2",
+        "valueBD&Sequence_2",
+        "Arquivo&Sequence_2",
+        "intContador&Sequence_2",
+        "Res&Sequence_2",
+        "HoraFinal&Sequence_1",
+        "HoraInicio&Sequence_1",
+        "Referencia&Sequence_1",
+        "ID&Sequence_1",
+        "LINHA&Sequence_1",
+        "cID&Sequence_1",
+        "cRef&Sequence_1",
+        "E1&Sequence_5",
+        "Turno&Sequence_11"
+      ],
+      "ArgumentsSectionElementsOrder": [],
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Calcario - Viagem Britagem/Viagem Calcario.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "impEvento&Sequence_10",
+        "Equipamento&Sequence_2",
+        "Origem&Sequence_2",
+        "Equip&Sequence_2",
+        "Produto&Sequence_2",
+        "Quantidade&Sequence_2",
+        "DataInicio&Sequence_2",
+        "DataFinal&Sequence_2",
+        "Operador&Sequence_2",
+        "Peso&Sequence_2",
+        "valueBD&Sequence_2",
+        "Arquivo&Sequence_2",
+        "HoraFinal&Sequence_1",
+        "HoraInicio&Sequence_1",
+        "Referencia&Sequence_1",
+        "ID&Sequence_1",
+        "cRef&Sequence_1",
+        "cID&Sequence_1",
+        "c7&Sequence_5",
+        "Turno&Sequence_11",
+        "CC5&Sequence_7",
+        "CC6&Sequence_7",
+        "intContador&Sequence_13",
+        "res&Sequence_13"
+      ],
+      "ArgumentsSectionElementsOrder": [],
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    }
+  ]
+}

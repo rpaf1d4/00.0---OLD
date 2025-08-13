@@ -1,0 +1,44 @@
+{
+  "Workflows": [
+    {
+      "Path": null,
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": null,
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Main.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "cDataInicial&Flowchart_1",
+        "cDataFinal&Flowchart_1",
+        "varTecla&Flowchart_1",
+        "varPass&Flowchart_1",
+        "varUser&Flowchart_1",
+        "varSheet&Flowchart_1",
+        "dt_TransactionData&Flowchart_1",
+        "varRegistro&Flowchart_1",
+        "varExcel&Flowchart_1",
+        "pathUserSGA&Flowchart_1",
+        "pathUser&Sequence_7"
+      ],
+      "ArgumentsSectionElementsOrder": [],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Processo.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": [
+        "In_UserPathSGA",
+        "In_DataInicial",
+        "In_DataFinal"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    }
+  ]
+}

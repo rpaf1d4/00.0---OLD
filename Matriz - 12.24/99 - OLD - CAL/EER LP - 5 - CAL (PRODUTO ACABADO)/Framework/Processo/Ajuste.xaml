@@ -1,0 +1,892 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Padrão" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_transactionItem" Type="InArgument(sd:DataRow)" />
+    <x:Property Name="in_PC" Type="InArgument(x:String)" />
+    <x:Property Name="In_config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="io_TransactionNumber" Type="InArgument(x:Int32)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1018,1898.9999999999998</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>Padrão_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Triggers</x:String>
+      <x:String>UiPath.Platform.Triggers</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Triggers</x:String>
+      <x:String>UiPath.Platform.Triggers.Scope</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>Microsoft.Win32.Primitives</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.ViewModels</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Ajuste" sap:VirtualizedContainerService.HintSize="1019,1834" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="Quantidade" />
+      <Variable x:TypeArguments="x:String" Name="Registro" />
+      <Variable x:TypeArguments="x:String" Name="QuantAjustada" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="957,143" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Inicio - Padrão&quot;]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:LogMessage>
+    <ui:MultipleAssign DisplayName="Colunas" sap:VirtualizedContainerService.HintSize="957,163" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+      <ui:MultipleAssign.AssignOperations>
+        <scg:List x:TypeArguments="ui:AssignOperation" Capacity="16">
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_9">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[Registro]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[in_TransactionItem.Item("NewRegistro").ToString]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_8">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[Quantidade]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[in_TransactionItem.Item("Quantidade").ToString]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_10">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[QuantAjustada]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[in_TransactionItem.Item("Quant. Ajustada").ToString]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+        </scg:List>
+      </ui:MultipleAssign.AssignOperations>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:MultipleAssign>
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Application: Lançamento de Produção *" sap:VirtualizedContainerService.HintSize="957,1337" sap2010:WorkflowViewState.IdRef="NApplicationCard_5" OpenMode="Never" ScopeGuid="fd1c3bbd-178b-4b85-9a1a-2819fdc10a7e" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Condições do lançamento" sap:VirtualizedContainerService.HintSize="923,1044" sap2010:WorkflowViewState.IdRef="Sequence_42">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Flowchart sap:VirtualizedContainerService.HintSize="861,929" sap2010:WorkflowViewState.IdRef="Flowchart_1">
+              <Flowchart.Variables>
+                <Variable x:TypeArguments="x:Boolean" Name="ErrorValue" />
+                <Variable x:TypeArguments="x:Boolean" Name="ErrorMP" />
+                <Variable x:TypeArguments="x:Int32" Name="TransactionNumber" />
+                <Variable x:TypeArguments="x:String" Name="EndDate" />
+                <Variable x:TypeArguments="x:String" Name="TransactionField2" />
+                <Variable x:TypeArguments="x:Boolean" Name="BusinessBoolean" />
+                <Variable x:TypeArguments="x:String" Name="varNumRegistro" />
+                <Variable x:TypeArguments="x:String" Name="NumLancamento" />
+                <Variable x:TypeArguments="x:String" Name="varTecla" />
+              </Flowchart.Variables>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  <av:Point x:Key="ShapeLocation">100,52.5</av:Point>
+                  <av:Size x:Key="ShapeSize">60,75</av:Size>
+                  <av:PointCollection x:Key="ConnectorLocation">130,127.5 130,203.5</av:PointCollection>
+                  <x:Double x:Key="Width">826.5560696912721</x:Double>
+                  <x:Double x:Key="Height">891.6804880766667</x:Double>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <Flowchart.StartNode>
+                <x:Reference>__ReferenceID7</x:Reference>
+              </Flowchart.StartNode>
+              <FlowStep x:Name="__ReferenceID3">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <av:Point x:Key="ShapeLocation">310,433.5</av:Point>
+                    <av:Size x:Key="ShapeSize">200,53</av:Size>
+                    <av:PointCollection x:Key="ConnectorLocation">410,486.5 410,566.5</av:PointCollection>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <uix:NCheckState DisplayName="Sem Materia Prima" EnableIfNotExists="False" Exists="[ErrorMP]" sap:VirtualizedContainerService.HintSize="200,53" sap2010:WorkflowViewState.IdRef="NCheckState_3" ScopeIdentifier="fd1c3bbd-178b-4b85-9a1a-2819fdc10a7e" Timeout="10" Version="V3">
+                  <uix:NCheckState.IfExists>
+                    <Sequence DisplayName="Destino aparece" sap:VirtualizedContainerService.HintSize="512,599" sap2010:WorkflowViewState.IdRef="Sequence_35">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <ui:LogMessage DisplayName="Log Message Process Start" sap:VirtualizedContainerService.HintSize="450,53" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="[UiPath.Core.Activities.LogLevel.Error]" Message="[&quot;Inicio Exceção - Materia Prima&quot;]">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </ui:LogMessage>
+                      <Sequence DisplayName="Reconhecer Botão" sap:VirtualizedContainerService.HintSize="450,83" sap2010:WorkflowViewState.IdRef="Sequence_33">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <uix:NGetAttributeGeneric x:TypeArguments="x:String" Attribute="title" DisplayName="Get Attribute 'Retorna [F5]'" sap:VirtualizedContainerService.HintSize="388,53" sap2010:WorkflowViewState.IdRef="NGetAttributeGeneric`1_1" Result="[varTecla]" ScopeIdentifier="fd1c3bbd-178b-4b85-9a1a-2819fdc10a7e" Version="V3">
+                          <uix:NGetAttributeGeneric.Target>
+                            <uix:TargetAnchorable CvTextArgument="Retorna [F5]" CvType="Text" DesignTimeRectangle="678, 500, 110, 25" DesignTimeScaleFactor="1" ElementType="Button" FriendlyName="'Retorna [F5]'" FullSelectorArgument="&lt;wnd cls='TBitBtn' title='Retorna [*]' /&gt;" FuzzySelectorArgument="&lt;wnd cls='TBitBtn' title='Retorna [F5]' check:text='Retorna [F5]' /&gt;" Guid="ce97eac6-55a1-4d38-9afc-8951bed56aab" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAHIAAAAdCAYAAAB2fzjyAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHISURBVGhD7ZXhccMgDIUZ1n+8RUbxbl7AG6QoqXpCfaJADhtcJfcdID1smWcl4TiOpzM/buRN+DFyWRZnQqCR/pnns65r3sh9353B2batzEiOOWNSbWQIwccBxyojeVNvQvyiuGMz3E8rmRgeb1DeSRmyI6WJITygxsEM05GJiX8YSS+UBumuRNYl66yJ87VysG6IjoxlF5tIoDpKautVP0Ley7pvrp7aWi/vyFoTCfSQJQ9eezifIO9l3TdXT2mtrLu0I1tMJFAdOkZrRsdKNXKUGhnTcZlHc4m8htZYeyy6d2Qs0Yy3mEjoA9APba1lvFST25OLo+swSKPXOmfBuq4dGct+mxS/MN5gIoHq0IegQRqey3WJhucSqeM8mudo2cN07cjErG8zXzMZrzSRaD24nIbXtRq01jGUR3yyp29HRpMS07SJxAlG8rqHBq11DOVRvGSPRf//SG2mpMFEAj0kOhRGx3Maa45yEqnjPJprrGvk9khY17UjGWhmo4mz0HpWTO3+7h3JJGbe3ESCjGh/8cv3su6UjmReZv4DE6+guiPZTB/HGk/7aXX6UmQkiZzxyRpJSWceTCOd+fhlpDM3buQtOJ5fMsp4iITHoDcAAAAASUVORK5CYII=" InformativeScreenshot="b96d63cc4cd0dfe200516613486cbd5f.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfMmens' title='Lançamento de Produção *' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Visible" />
+                          </uix:NGetAttributeGeneric.Target>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </uix:NGetAttributeGeneric>
+                        <ui:TextToLeftRight TextToLeft="{x:Null}" DisplayName="Text to Left/Right" FullText="[varTecla]" sap:VirtualizedContainerService.HintSize="388,53" sap2010:WorkflowViewState.IdRef="TextToLeftRight_1" Separator="[" SeparatorKey="Custom" TextToRight="[varTecla]">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:TextToLeftRight>
+                        <ui:TextToLeftRight TextToRight="{x:Null}" DisplayName="Text to Left/Right" FullText="[varTecla]" sap:VirtualizedContainerService.HintSize="388,53" sap2010:WorkflowViewState.IdRef="TextToLeftRight_2" Separator="]" SeparatorKey="Custom" TextToLeft="[varTecla]">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:TextToLeftRight>
+                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="388,53" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="[UiPath.Core.Activities.LogLevel.Trace]" Message="[&quot;Tecla - &quot; + varTecla]">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:LogMessage>
+                        <Switch x:TypeArguments="x:String" DisplayName="Switch" Expression="[varTecla]" sap:VirtualizedContainerService.HintSize="388,53" sap2010:WorkflowViewState.IdRef="Switch`1_1">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <uix:NKeyboardShortcuts x:Key="F1" ActivateBefore="True" ClickBeforeMode="None" DisplayName="F1" sap:VirtualizedContainerService.HintSize="334,200" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_3" ScopeIdentifier="fd1c3bbd-178b-4b85-9a1a-2819fdc10a7e" Shortcuts="[d(hk)][k(f1)][u(hk)]" Version="V3">
+                            <uix:NKeyboardShortcuts.Target>
+                              <uix:TargetAnchorable CvElementArea="677, 499, 111, 26" CvTextArea="714, 506, 61, 14" CvTextArgument="Retorna [F4]" CvType="Button" DesignTimeRectangle="678, 500, 110, 25" DesignTimeScaleFactor="1" ElementType="Button" FriendlyName="'Retorna [F4]'" FullSelectorArgument="&lt;wnd cls='TBitBtn' title='Retorna [*]' /&gt;" FuzzySelectorArgument="&lt;wnd cls='TBitBtn' title='Retorna [F4]' check:text='Retorna [F4]' /&gt;" Guid="bd49fa6d-0b7b-4818-a321-d5b8f4a50816" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAHIAAAAdCAYAAAB2fzjyAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAG3SURBVGhD7ZXRkcMgDEQp1j/pIqW4NzfgDnIoOWXWugWDM8TgUzxvAtISA+8jYV3XhzM+LvIivEVO0+QMCBXpn3E+t9stL3JZFqdz5nkuE6k1p09c5EXoUmSID6s7aboTKRLD/QXrO5yuRKLEEO4043C6EbmRuCMyBOlvYbkzwX3hPrFu8zhmmRxdiIzbLpYo7F1EitrL+QR81957pW8ztXs9XWQ8QpVEgR2y5OC1l/MJ+K6990rfZmr3eqrIuP1qiQI7JLsIxdZKM/iNGazZOvbZ2KI9m8mtYTQXGY+arB+RKMghLbbP5lgvzeTW5OrsdxSWS9VLaSoybvslKT60fkCiwA6JNRlbWEbHOC/J6BjBnPbZGMllUmtStBWJsn5lPkdYr5QosEPmLoXVbUbntRk2tzXW17oFe5jdo63IKGkjzUoUviBS5y0ybG5rrG8p+c0c7f8jrUzkgERh7+J0rth6LpMasx6COe2zcQqbKVmDNBcpUJkHJY5CrQhLlyKFjcyLSxRExFGZR9Z+TaTwlPkPJJ7BV0U67XCRF6FIpISc/smKlKYzDkmRznj8EemMjYu8BOvjB4E8x0fp4OBRAAAAAElFTkSuQmCC" InformativeScreenshot="5a1a3a7002b5e764a1d0b420f8f39711.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfMmens' title='Lançamento de Produção 154265' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Visible" WaitForReadyArgument="Complete" />
+                            </uix:NKeyboardShortcuts.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NKeyboardShortcuts>
+                          <uix:NKeyboardShortcuts x:Key="F2" ActivateBefore="True" ClickBeforeMode="None" DisplayName="F2" sap:VirtualizedContainerService.HintSize="334,200" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_4" ScopeIdentifier="fd1c3bbd-178b-4b85-9a1a-2819fdc10a7e" Shortcuts="[d(hk)][k(f2)][u(hk)]" Version="V3">
+                            <uix:NKeyboardShortcuts.Target>
+                              <uix:TargetAnchorable CvElementArea="677, 499, 111, 26" CvTextArea="714, 506, 61, 14" CvTextArgument="Retorna [F4]" CvType="Button" DesignTimeRectangle="678, 500, 110, 25" DesignTimeScaleFactor="1" ElementType="Button" FriendlyName="'Retorna [F4]'" FullSelectorArgument="&lt;wnd cls='TBitBtn' title='Retorna [*]' /&gt;" FuzzySelectorArgument="&lt;wnd cls='TBitBtn' title='Retorna [F4]' check:text='Retorna [F4]' /&gt;" Guid="bd49fa6d-0b7b-4818-a321-d5b8f4a50816" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAHIAAAAdCAYAAAB2fzjyAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAG3SURBVGhD7ZXRkcMgDEQp1j/pIqW4NzfgDnIoOWXWugWDM8TgUzxvAtISA+8jYV3XhzM+LvIivEVO0+QMCBXpn3E+t9stL3JZFqdz5nkuE6k1p09c5EXoUmSID6s7aboTKRLD/QXrO5yuRKLEEO4043C6EbmRuCMyBOlvYbkzwX3hPrFu8zhmmRxdiIzbLpYo7F1EitrL+QR81957pW8ztXs9XWQ8QpVEgR2y5OC1l/MJ+K6990rfZmr3eqrIuP1qiQI7JLsIxdZKM/iNGazZOvbZ2KI9m8mtYTQXGY+arB+RKMghLbbP5lgvzeTW5OrsdxSWS9VLaSoybvslKT60fkCiwA6JNRlbWEbHOC/J6BjBnPbZGMllUmtStBWJsn5lPkdYr5QosEPmLoXVbUbntRk2tzXW17oFe5jdo63IKGkjzUoUviBS5y0ybG5rrG8p+c0c7f8jrUzkgERh7+J0rth6LpMasx6COe2zcQqbKVmDNBcpUJkHJY5CrQhLlyKFjcyLSxRExFGZR9Z+TaTwlPkPJJ7BV0U67XCRF6FIpISc/smKlKYzDkmRznj8EemMjYu8BOvjB4E8x0fp4OBRAAAAAElFTkSuQmCC" InformativeScreenshot="5a1a3a7002b5e764a1d0b420f8f39711.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfMmens' title='Lançamento de Produção 154265' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Visible" WaitForReadyArgument="Complete" />
+                            </uix:NKeyboardShortcuts.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NKeyboardShortcuts>
+                          <uix:NKeyboardShortcuts x:Key="F3" ActivateBefore="True" ClickBeforeMode="None" DisplayName="F3" sap:VirtualizedContainerService.HintSize="334,200" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_5" ScopeIdentifier="fd1c3bbd-178b-4b85-9a1a-2819fdc10a7e" Shortcuts="[d(hk)][k(f3)][u(hk)]" Version="V3">
+                            <uix:NKeyboardShortcuts.Target>
+                              <uix:TargetAnchorable CvElementArea="677, 499, 111, 26" CvTextArea="714, 506, 61, 14" CvTextArgument="Retorna [F4]" CvType="Button" DesignTimeRectangle="678, 500, 110, 25" DesignTimeScaleFactor="1" ElementType="Button" FriendlyName="'Retorna [F4]'" FullSelectorArgument="&lt;wnd cls='TBitBtn' title='Retorna [*]' /&gt;" FuzzySelectorArgument="&lt;wnd cls='TBitBtn' title='Retorna [F4]' check:text='Retorna [F4]' /&gt;" Guid="bd49fa6d-0b7b-4818-a321-d5b8f4a50816" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAHIAAAAdCAYAAAB2fzjyAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAG3SURBVGhD7ZXRkcMgDEQp1j/pIqW4NzfgDnIoOWXWugWDM8TgUzxvAtISA+8jYV3XhzM+LvIivEVO0+QMCBXpn3E+t9stL3JZFqdz5nkuE6k1p09c5EXoUmSID6s7aboTKRLD/QXrO5yuRKLEEO4043C6EbmRuCMyBOlvYbkzwX3hPrFu8zhmmRxdiIzbLpYo7F1EitrL+QR81957pW8ztXs9XWQ8QpVEgR2y5OC1l/MJ+K6990rfZmr3eqrIuP1qiQI7JLsIxdZKM/iNGazZOvbZ2KI9m8mtYTQXGY+arB+RKMghLbbP5lgvzeTW5OrsdxSWS9VLaSoybvslKT60fkCiwA6JNRlbWEbHOC/J6BjBnPbZGMllUmtStBWJsn5lPkdYr5QosEPmLoXVbUbntRk2tzXW17oFe5jdo63IKGkjzUoUviBS5y0ybG5rrG8p+c0c7f8jrUzkgERh7+J0rth6LpMasx6COe2zcQqbKVmDNBcpUJkHJY5CrQhLlyKFjcyLSxRExFGZR9Z+TaTwlPkPJJ7BV0U67XCRF6FIpISc/smKlKYzDkmRznj8EemMjYu8BOvjB4E8x0fp4OBRAAAAAElFTkSuQmCC" InformativeScreenshot="5a1a3a7002b5e764a1d0b420f8f39711.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfMmens' title='Lançamento de Produção 154265' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Visible" WaitForReadyArgument="Complete" />
+                            </uix:NKeyboardShortcuts.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NKeyboardShortcuts>
+                          <uix:NKeyboardShortcuts x:Key="F4" ActivateBefore="True" ClickBeforeMode="None" DisplayName="F4" sap:VirtualizedContainerService.HintSize="334,200" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_6" ScopeIdentifier="fd1c3bbd-178b-4b85-9a1a-2819fdc10a7e" Shortcuts="[d(hk)][k(f4)][u(hk)]" Version="V3">
+                            <uix:NKeyboardShortcuts.Target>
+                              <uix:TargetAnchorable CvElementArea="677, 499, 111, 26" CvTextArea="714, 506, 61, 14" CvTextArgument="Retorna [F4]" CvType="Button" DesignTimeRectangle="678, 500, 110, 25" DesignTimeScaleFactor="1" ElementType="Button" FriendlyName="'Retorna [F4]'" FullSelectorArgument="&lt;wnd cls='TBitBtn' title='Retorna [*]' /&gt;" FuzzySelectorArgument="&lt;wnd cls='TBitBtn' title='Retorna [F4]' check:text='Retorna [F4]' /&gt;" Guid="bd49fa6d-0b7b-4818-a321-d5b8f4a50816" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAHIAAAAdCAYAAAB2fzjyAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAG3SURBVGhD7ZXRkcMgDEQp1j/pIqW4NzfgDnIoOWXWugWDM8TgUzxvAtISA+8jYV3XhzM+LvIivEVO0+QMCBXpn3E+t9stL3JZFqdz5nkuE6k1p09c5EXoUmSID6s7aboTKRLD/QXrO5yuRKLEEO4043C6EbmRuCMyBOlvYbkzwX3hPrFu8zhmmRxdiIzbLpYo7F1EitrL+QR81957pW8ztXs9XWQ8QpVEgR2y5OC1l/MJ+K6990rfZmr3eqrIuP1qiQI7JLsIxdZKM/iNGazZOvbZ2KI9m8mtYTQXGY+arB+RKMghLbbP5lgvzeTW5OrsdxSWS9VLaSoybvslKT60fkCiwA6JNRlbWEbHOC/J6BjBnPbZGMllUmtStBWJsn5lPkdYr5QosEPmLoXVbUbntRk2tzXW17oFe5jdo63IKGkjzUoUviBS5y0ybG5rrG8p+c0c7f8jrUzkgERh7+J0rth6LpMasx6COe2zcQqbKVmDNBcpUJkHJY5CrQhLlyKFjcyLSxRExFGZR9Z+TaTwlPkPJJ7BV0U67XCRF6FIpISc/smKlKYzDkmRznj8EemMjYu8BOvjB4E8x0fp4OBRAAAAAElFTkSuQmCC" InformativeScreenshot="5a1a3a7002b5e764a1d0b420f8f39711.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfMmens' title='Lançamento de Produção 154265' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Visible" WaitForReadyArgument="Complete" />
+                            </uix:NKeyboardShortcuts.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NKeyboardShortcuts>
+                          <uix:NKeyboardShortcuts x:Key="F5" ActivateBefore="True" ClickBeforeMode="None" DisplayName="F5" sap:VirtualizedContainerService.HintSize="334,200" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_7" ScopeIdentifier="fd1c3bbd-178b-4b85-9a1a-2819fdc10a7e" Shortcuts="[d(hk)][k(f5)][u(hk)]" Version="V3">
+                            <uix:NKeyboardShortcuts.Target>
+                              <uix:TargetAnchorable CvElementArea="677, 499, 111, 26" CvTextArea="714, 506, 61, 14" CvTextArgument="Retorna [F4]" CvType="Button" DesignTimeRectangle="678, 500, 110, 25" DesignTimeScaleFactor="1" ElementType="Button" FriendlyName="'Retorna [F4]'" FullSelectorArgument="&lt;wnd cls='TBitBtn' title='Retorna [*]' /&gt;" FuzzySelectorArgument="&lt;wnd cls='TBitBtn' title='Retorna [F4]' check:text='Retorna [F4]' /&gt;" Guid="bd49fa6d-0b7b-4818-a321-d5b8f4a50816" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAHIAAAAdCAYAAAB2fzjyAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAG3SURBVGhD7ZXRkcMgDEQp1j/pIqW4NzfgDnIoOWXWugWDM8TgUzxvAtISA+8jYV3XhzM+LvIivEVO0+QMCBXpn3E+t9stL3JZFqdz5nkuE6k1p09c5EXoUmSID6s7aboTKRLD/QXrO5yuRKLEEO4043C6EbmRuCMyBOlvYbkzwX3hPrFu8zhmmRxdiIzbLpYo7F1EitrL+QR81957pW8ztXs9XWQ8QpVEgR2y5OC1l/MJ+K6990rfZmr3eqrIuP1qiQI7JLsIxdZKM/iNGazZOvbZ2KI9m8mtYTQXGY+arB+RKMghLbbP5lgvzeTW5OrsdxSWS9VLaSoybvslKT60fkCiwA6JNRlbWEbHOC/J6BjBnPbZGMllUmtStBWJsn5lPkdYr5QosEPmLoXVbUbntRk2tzXW17oFe5jdo63IKGkjzUoUviBS5y0ybG5rrG8p+c0c7f8jrUzkgERh7+J0rth6LpMasx6COe2zcQqbKVmDNBcpUJkHJY5CrQhLlyKFjcyLSxRExFGZR9Z+TaTwlPkPJJ7BV0U67XCRF6FIpISc/smKlKYzDkmRznj8EemMjYu8BOvjB4E8x0fp4OBRAAAAAElFTkSuQmCC" InformativeScreenshot="5a1a3a7002b5e764a1d0b420f8f39711.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfMmens' title='Lançamento de Produção 154265' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Visible" WaitForReadyArgument="Complete" />
+                            </uix:NKeyboardShortcuts.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NKeyboardShortcuts>
+                          <uix:NKeyboardShortcuts x:Key="F6" ActivateBefore="True" ClickBeforeMode="None" DisplayName="F6" sap:VirtualizedContainerService.HintSize="334,200" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_8" ScopeIdentifier="fd1c3bbd-178b-4b85-9a1a-2819fdc10a7e" Shortcuts="[d(hk)][k(f6)][u(hk)]" Version="V3">
+                            <uix:NKeyboardShortcuts.Target>
+                              <uix:TargetAnchorable CvElementArea="677, 499, 111, 26" CvTextArea="714, 506, 61, 14" CvTextArgument="Retorna [F4]" CvType="Button" DesignTimeRectangle="678, 500, 110, 25" DesignTimeScaleFactor="1" ElementType="Button" FriendlyName="'Retorna [F4]'" FullSelectorArgument="&lt;wnd cls='TBitBtn' title='Retorna [*]' /&gt;" FuzzySelectorArgument="&lt;wnd cls='TBitBtn' title='Retorna [F4]' check:text='Retorna [F4]' /&gt;" Guid="bd49fa6d-0b7b-4818-a321-d5b8f4a50816" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAHIAAAAdCAYAAAB2fzjyAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAG3SURBVGhD7ZXRkcMgDEQp1j/pIqW4NzfgDnIoOWXWugWDM8TgUzxvAtISA+8jYV3XhzM+LvIivEVO0+QMCBXpn3E+t9stL3JZFqdz5nkuE6k1p09c5EXoUmSID6s7aboTKRLD/QXrO5yuRKLEEO4043C6EbmRuCMyBOlvYbkzwX3hPrFu8zhmmRxdiIzbLpYo7F1EitrL+QR81957pW8ztXs9XWQ8QpVEgR2y5OC1l/MJ+K6990rfZmr3eqrIuP1qiQI7JLsIxdZKM/iNGazZOvbZ2KI9m8mtYTQXGY+arB+RKMghLbbP5lgvzeTW5OrsdxSWS9VLaSoybvslKT60fkCiwA6JNRlbWEbHOC/J6BjBnPbZGMllUmtStBWJsn5lPkdYr5QosEPmLoXVbUbntRk2tzXW17oFe5jdo63IKGkjzUoUviBS5y0ybG5rrG8p+c0c7f8jrUzkgERh7+J0rth6LpMasx6COe2zcQqbKVmDNBcpUJkHJY5CrQhLlyKFjcyLSxRExFGZR9Z+TaTwlPkPJJ7BV0U67XCRF6FIpISc/smKlKYzDkmRznj8EemMjYu8BOvjB4E8x0fp4OBRAAAAAElFTkSuQmCC" InformativeScreenshot="5a1a3a7002b5e764a1d0b420f8f39711.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfMmens' title='Lançamento de Produção 154265' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Visible" WaitForReadyArgument="Complete" />
+                            </uix:NKeyboardShortcuts.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NKeyboardShortcuts>
+                          <uix:NKeyboardShortcuts x:Key="F7" ActivateBefore="True" ClickBeforeMode="None" DisplayName="F7" sap:VirtualizedContainerService.HintSize="334,200" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_9" ScopeIdentifier="fd1c3bbd-178b-4b85-9a1a-2819fdc10a7e" Shortcuts="[d(hk)][k(f7)][u(hk)]" Version="V3">
+                            <uix:NKeyboardShortcuts.Target>
+                              <uix:TargetAnchorable CvElementArea="677, 499, 111, 26" CvTextArea="714, 506, 61, 14" CvTextArgument="Retorna [F4]" CvType="Button" DesignTimeRectangle="678, 500, 110, 25" DesignTimeScaleFactor="1" ElementType="Button" FriendlyName="'Retorna [F4]'" FullSelectorArgument="&lt;wnd cls='TBitBtn' title='Retorna [*]' /&gt;" FuzzySelectorArgument="&lt;wnd cls='TBitBtn' title='Retorna [F4]' check:text='Retorna [F4]' /&gt;" Guid="bd49fa6d-0b7b-4818-a321-d5b8f4a50816" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAHIAAAAdCAYAAAB2fzjyAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAG3SURBVGhD7ZXRkcMgDEQp1j/pIqW4NzfgDnIoOWXWugWDM8TgUzxvAtISA+8jYV3XhzM+LvIivEVO0+QMCBXpn3E+t9stL3JZFqdz5nkuE6k1p09c5EXoUmSID6s7aboTKRLD/QXrO5yuRKLEEO4043C6EbmRuCMyBOlvYbkzwX3hPrFu8zhmmRxdiIzbLpYo7F1EitrL+QR81957pW8ztXs9XWQ8QpVEgR2y5OC1l/MJ+K6990rfZmr3eqrIuP1qiQI7JLsIxdZKM/iNGazZOvbZ2KI9m8mtYTQXGY+arB+RKMghLbbP5lgvzeTW5OrsdxSWS9VLaSoybvslKT60fkCiwA6JNRlbWEbHOC/J6BjBnPbZGMllUmtStBWJsn5lPkdYr5QosEPmLoXVbUbntRk2tzXW17oFe5jdo63IKGkjzUoUviBS5y0ybG5rrG8p+c0c7f8jrUzkgERh7+J0rth6LpMasx6COe2zcQqbKVmDNBcpUJkHJY5CrQhLlyKFjcyLSxRExFGZR9Z+TaTwlPkPJJ7BV0U67XCRF6FIpISc/smKlKYzDkmRznj8EemMjYu8BOvjB4E8x0fp4OBRAAAAAElFTkSuQmCC" InformativeScreenshot="5a1a3a7002b5e764a1d0b420f8f39711.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfMmens' title='Lançamento de Produção 154265' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Visible" WaitForReadyArgument="Complete" />
+                            </uix:NKeyboardShortcuts.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NKeyboardShortcuts>
+                          <uix:NKeyboardShortcuts x:Key="F8" ActivateBefore="True" ClickBeforeMode="None" DisplayName="F8" sap:VirtualizedContainerService.HintSize="200,53" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_10" ScopeIdentifier="fd1c3bbd-178b-4b85-9a1a-2819fdc10a7e" Shortcuts="[d(hk)][k(f8)][u(hk)]" Version="V3">
+                            <uix:NKeyboardShortcuts.Target>
+                              <uix:TargetAnchorable CvElementArea="677, 499, 111, 26" CvTextArea="714, 506, 61, 14" CvTextArgument="Retorna [F4]" CvType="Button" DesignTimeRectangle="678, 500, 110, 25" DesignTimeScaleFactor="1" ElementType="Button" FriendlyName="'Retorna [F4]'" FullSelectorArgument="&lt;wnd cls='TBitBtn' title='Retorna [*]' /&gt;" FuzzySelectorArgument="&lt;wnd cls='TBitBtn' title='Retorna [F4]' check:text='Retorna [F4]' /&gt;" Guid="bd49fa6d-0b7b-4818-a321-d5b8f4a50816" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAHIAAAAdCAYAAAB2fzjyAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAG3SURBVGhD7ZXRkcMgDEQp1j/pIqW4NzfgDnIoOWXWugWDM8TgUzxvAtISA+8jYV3XhzM+LvIivEVO0+QMCBXpn3E+t9stL3JZFqdz5nkuE6k1p09c5EXoUmSID6s7aboTKRLD/QXrO5yuRKLEEO4043C6EbmRuCMyBOlvYbkzwX3hPrFu8zhmmRxdiIzbLpYo7F1EitrL+QR81957pW8ztXs9XWQ8QpVEgR2y5OC1l/MJ+K6990rfZmr3eqrIuP1qiQI7JLsIxdZKM/iNGazZOvbZ2KI9m8mtYTQXGY+arB+RKMghLbbP5lgvzeTW5OrsdxSWS9VLaSoybvslKT60fkCiwA6JNRlbWEbHOC/J6BjBnPbZGMllUmtStBWJsn5lPkdYr5QosEPmLoXVbUbntRk2tzXW17oFe5jdo63IKGkjzUoUviBS5y0ybG5rrG8p+c0c7f8jrUzkgERh7+J0rth6LpMasx6COe2zcQqbKVmDNBcpUJkHJY5CrQhLlyKFjcyLSxRExFGZR9Z+TaTwlPkPJJ7BV0U67XCRF6FIpISc/smKlKYzDkmRznj8EemMjYu8BOvjB4E8x0fp4OBRAAAAAElFTkSuQmCC" InformativeScreenshot="5a1a3a7002b5e764a1d0b420f8f39711.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfMmens' title='Lançamento de Produção 154265' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Visible" WaitForReadyArgument="Complete" />
+                            </uix:NKeyboardShortcuts.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NKeyboardShortcuts>
+                          <Throw x:Key="" Exception="[New BusinessRuleException(&quot;Business Exception - Tecla nao reconhecida&quot;)]" sap:VirtualizedContainerService.HintSize="334,91" sap2010:WorkflowViewState.IdRef="Throw_2" />
+                        </Switch>
+                      </Sequence>
+                      <Sequence DisplayName="Enviar Atalho" sap:VirtualizedContainerService.HintSize="450,83" sap2010:WorkflowViewState.IdRef="Sequence_34">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click '&amp;Não'" sap:VirtualizedContainerService.HintSize="388,158" sap2010:WorkflowViewState.IdRef="NClick_9" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="fd1c3bbd-178b-4b85-9a1a-2819fdc10a7e" Version="V3">
+                          <uix:NClick.Target>
+                            <uix:TargetAnchorable CvTextArgument="Nao" CvType="Text" DesignTimeRectangle="266, 74, 75, 25" DesignTimeScaleFactor="1" ElementType="Button" FriendlyName="'&amp;Não'" FullSelectorArgument="&lt;wnd aaname=' Não' cls='TBitBtn' title=' &amp;amp;Não' /&gt;" FuzzySelectorArgument="&lt;wnd aaname=' Não' cls='TBitBtn' title=' &amp;amp;Não' check:text='&amp;amp;Não' /&gt;" Guid="ae71f9e6-eb19-4560-b8c7-59019d4afd26" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAE8AAAAdCAYAAADrcjF6AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFVSURBVGhD7dUBboMwDIVhrsstehTuxgW4AcNVw4x5NnHTeGVypV8jiTO1nzptWJZlzd4r8Rra8fJV9xrHEePN85wZTdNk45V1di7xGkq8hkLx1mGAodk7FIJXkB5Kd0XsjndCezyOiTP0O761rngITs60AA7b/NUercsemm8pFm+L9sxZJx7Cks9o7hN1w9ve7S+a+HbR2dW8PEchlB5IWv3xXhAuQAce/ymfy7pUs+8pDI+6AkR3rMoH5wAWBppH69pC8SgLULujhdAQDE+b4evawvEoDdC6g0IIfE9D0va9hf3DkOcI0JpHIQS+pyFp+9664VHbu9pB0LkEfFYJR6EPjWB4aJ/PewrDo2dKzhzgKAfeX9cVj0J/njx+5v3WWaE7n647HvUEFIiHXufo7jcXglfaEUVo9g6F4v23Eq8hE48OMzuIR5tZXSe8zF/ivd2y/gAnjCiqfg7/ygAAAABJRU5ErkJggg==" InformativeScreenshot="6d33ffa10476f8a626ead86184504498.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfMens' title='Lançamento de Produção *' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Visible" WaitForReadyArgument="Complete" />
+                          </uix:NClick.Target>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </uix:NClick>
+                        <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" DisplayName="Keyboard Shortcuts 'X Retorna [Esc]'" sap:VirtualizedContainerService.HintSize="388,200" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_11" ScopeIdentifier="fd1c3bbd-178b-4b85-9a1a-2819fdc10a7e" Shortcuts="[d(hk)][k(esc)][u(hk)]" Version="V3">
+                          <uix:NKeyboardShortcuts.Target>
+                            <uix:TargetAnchorable CvElementArea="895, 259, 121, 30" CvTextArea="913, 265, 87, 18" CvTextArgument="X Retorna [Esc]" CvType="Button" DesignTimeRectangle="895, 259, 121, 30" DesignTimeScaleFactor="1" ElementType="Button" FriendlyName="'X Retorna [Esc]'" Guid="3207232f-212f-4a90-bce0-4b199b1d5d4d" InformativeScreenshot="b2c92ed22117352116473974e9b9f62c.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfBpro1' title='Lançamento de Produção 154265' /&gt;" SearchSteps="CV" TargetType="ComputerVisionBased" Version="V2" Visibility="Interactive" />
+                          </uix:NKeyboardShortcuts.Target>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </uix:NKeyboardShortcuts>
+                        <Delay Duration="00:00:03" sap:VirtualizedContainerService.HintSize="388,91" sap2010:WorkflowViewState.IdRef="Delay_9">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </Delay>
+                      </Sequence>
+                      <ui:LogMessage DisplayName="Log Message Process End" sap:VirtualizedContainerService.HintSize="450,145" sap2010:WorkflowViewState.IdRef="LogMessage_9" Level="[UiPath.Core.Activities.LogLevel.Error]" Message="[&quot;Fim Exceção - Materia Prima&quot;]">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </ui:LogMessage>
+                    </Sequence>
+                  </uix:NCheckState.IfExists>
+                  <uix:NCheckState.IfNotExists>
+                    <Sequence DisplayName="Destino não aparece" sap:VirtualizedContainerService.HintSize="450,106" sap2010:WorkflowViewState.IdRef="Sequence_36">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </Sequence>
+                  </uix:NCheckState.IfNotExists>
+                  <uix:NCheckState.Target>
+                    <uix:TargetAnchorable ContentHash="I5w6q14m_kC9KzN0IJzglQ" DesignTimeRectangle="3, 26, 787, 502" DesignTimeScaleFactor="1" FriendlyName="'Sem Materia Prima'" FullSelectorArgument="&lt;ctrl name='Lançamento de Produção *' role='client' /&gt;" FuzzySelectorArgument="&lt;ctrl name='Lançamento de Produção 154265' role='client' automationid='' check:text='Lançamento de Produção 154265' /&gt;" Guid="e2a18bf6-ce97-46cc-9135-021783f23d07" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAxcAAAH6CAYAAAB1ZbFJAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAESRSURBVHhe7d3brivLeTbmeRXWfysa1+JDiZJuIPmRrZMcS2sc/tbG0unyqbHGobWSIFAQBAkSJ4jkacM72dpYlgzBe3uZ6Sqyya+K1cXu4hhrcs7xPMbnNcnu6r2A72VzsN/8wR/8wf43/rP/cf+zn/1s/8tf/nL/61//ev/3f//3+3/8x3/c//M///P+X//1X/efffbZ/t///d/3AAAAtf/wP/x/+b/CBQAAcJOLcPH27dv9n/7pn+5//OMf73/yk5/sf/rTn+5//vOf73/xi1/k0PGrX/1q/7d/+7dKKaWUUkopVZRwoZRSSimllHqWEi6UUkoppZRSz1LChVJKKaWUUupZajFc/Kf/9J/23/zmN/ff+ta39t/+9rf33/nOd/bf/e53c33ve99TSimllFJKvfJKVoeLL3/5y/vdbrf/yle+kuurX/3q/mtf+5pSSimllFLqlddf/MVf5CCxKVz4KVoAAPjwxFAwUsIFAACQxVAwUsIFAACQxVAwUsIFAACQxVAwUsIFAACQxVAwUsIFAACQxVAwUsIFAACQxVBQ1/e///3m+7GECwAAIIuhIFYKFnO1ps8lXAAAAFkMBXPFYHEtYAgXAABAFkNBqjpQ1K/rEi4AAIAshoJUrSAhXAAAAFfFUJBqKUQIFwAAQFcMBSMlXAAAAFkMBSMlXAAAAFkMBSMlXAAAAFkMBSMlXAAAAFkMBSMlXAAAAFkMBSMlXAAAAFkMBSMlXAAAAFkMBSN1f+Hi7eP+4c2b/ZtcD/vHt8f3J0+7+f25dvun47S3jw/VtHL640M17eHxMKGzvr6n/S4ub67jcpfWd3j/uJ647jR9cFvO65rGPMVlPhy2cd7Xozz/le2cDnb5/lS788EePGYAANyzGApG6m7vXKSwsNvt9g9V5/o4Ncynt1IDfOp4q2mTx4dzuJi13kuW1teVmuyw/hw4Lhr5en1pnodiXD3P9m3prHc6Rg8pZMwrqF8ftY5L3o7TmylMlcd36JgBAHC3YigYqbsNF4dmt9U0xwa3nD5Pe9qVTXDUaqKTpfV1ncLF8rjL9R3mjdtYz7N9Wy7nPS0zhYkUAI4pIR2j3bTu7eFikpYVDuz27QQA4J7FUDBS9xkuwh2BOijEcJGa3/LOxfWv6rSa6N76uuLXgzaGi7jOYp6hbbkSLqaF5NfHZV+EhknruFzMF7ZtbDsBALhnMRSM1MuFi9R8nr6XP9e6JrRoai8+LQ/Lu2ioD8vvNbtXm+hqfV2nBnv50/vL9Z3nnbczzjO2LdfDRfpvOmZp2c8RLoaPGQAAdyuGgpG6yzsXi39kPIl3LtJ8sfmN05a0muje+rriJ/kLeuFiHh/nGduWFeEi/fPpsJbhcBGWNXzMAAC4WzEUjNT9hYtGwx7vRJQBYmqqi1+EKsPFqib6yvq6bg0Xk7Suh3meG7Yl/ZLWaWhcTuOuwmi4OG3LLccMAIC7FUPBSN1XuEhN6/xJ+LF5Pf/8bGrC53+fG+nUAKefnH3M/z1Pr+drftJ+ZX39ZjkFm3ne8/jZ0if75/dDo54C0k3bksTtics+vrewzMU7EMevURWVlnHzdgIAcK9iKBip+/yDbgAA4HMXQ8FICRcAAEAWQ8FICRcAAEAWQ8FICRcAAEAWQ8FICRcAAEAWQ8FICRcAAEAWQ8FICRcAAEAWQ8FIPUO4+OTy+Qrv0vzciOPLlsNzGfrztIyOe30az9wIzs/W2HYse+NGpy1b3ofDs1XmaW8uHlJ4fu7Htv3rjRudBgCwRQwFI3VzuPhoatx2nxzvXOTG/oUDRlpH9cC6Ea0nUq8xOu41Sc386RSlh/GFJ5KnxvzUjKdpK89lb9zotJ7V+1BJ007rmMYtzVfrjRudBgCwVQwFI3VbuPi9L+0fPvpR+bWoY4NTfMo/vZc/Wa0atMOnra33p+bt9GlzCCvzcmKdOsA0eX6/EQDi2GlMDAlL25KtHdcIVfP0sImv0NN+F47p0648TmvDWm/c6LT1yn1I53WpiS+XX47r6Y0bnQYAsFUMBSN1U7j44Te+uP/yJ9XfXIQ7C93G5+npNK1u1nJImDvy1NzH7nzFnYtyvZPqq1JF8EmWtqU3Lk2L+1O/nggXh2NQnr5wfHNwuwxlLb1xo9PWau3DOVSW57e+9i6uxQW9caPTAAC2iqFgpN5ZuKgbtFMDOCk/ba5CSVj+krrBqpvDvMwQGpa2pTeuHnOo7Y3rhywfoypwHY7h+Xg9PKw9Zr1xo9Oua+9DdL4mktFmvzdudBoAwFYxFIzUs38tKjbkZaMzNWFzk1bdEUifKL+zcNHZlu64apsp5bs83ab8YLQZ7o0bnVYb2Ydy+dW129EbNzoNAGCrGApG6hn+oPth/9Efxj/ojo3WOSTkX+yZG58qIKRpm8LF6fU07c3l147KhmtSB5L89ZjjPL1t6Y3L667WU8mfeje270OXz/WKnU7Hpw5oa45Za9xs67Sl9S3vQzrv4fosrsf0cldM21Xru/hK3lFv3Og0AICtYigYqZvDxWc/+mgKFKlhSlV95SQ344dpD49T45P+fWzYDk3WcdoUQtJ/06S52Ts0YIfwkF+HRq8Ye1phmPdU5+2JY9Ky8x+MH5vCpW2pp9Xjpolh2mF6bBqXGtcPWmq2i2NSHpfz+Z0qhsajpWPWGzc6LWmu78o+lNOra743bb5GWxfE6DK76wMA2CaGgpG6PVx89ln+Odrc3KTmLTXcr6qbhpVyEBAAAID7FUPBSN0eLj758hQqPsoDDp/ya56gSfAGAO5cDAUj9Sx3LopfiwIAAN5LMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSM1E3h4off+OLx9/VjXT4gjPXOz9V4n4/j/MyR1j6E55E0njvRcz429S+SrVzfhl8yK56PMVX58L3ry8wP4etMr/XXF/e9fV1sXR8AQEsMBSN1852L4gndk4unYy9Jv/n/vv8s5wvuw+rjeIdSo5sOS2sfUpM8H7LUUC89TbuWm+t5YPWTrr31zdOyNG5loOlt27Vlpulr92vWW18OHmHf6/lG1gcA0BJDwUg9W7h42jU+MS2eHpyebn1s/lJDdnr/WKFZLMdVyw1jU0OVGqvU3B0+2a2WH5q+8pPh9Z/uFuNiE9nZh03bUjWms6VwMY+Nh+tetcNFOPaj4Swd08a464Hsab9bON61dJzXNezVMqdtG2n0e+sr9+t51gcA0BJDwUg9Q7g4NsmNhr1oJHOTHZqkxcYyfeWkakDncfHfkxwsitcLTVgaFxuy+nXP09NpmRcN4OI+XGsIO8s8WmqU3/dwkY/ZHKy2foXnNLZ9bJaO2Swdu7XHbT7Ocy2Nq5f59nG3303X/bVxtd766v2Kr0fXBwDQEkPBSL3snYv5U/tW47PUmDc+iZ0buMvmMAWRc6NVNmHnhr5u3A61rrGtxz5HuOgu8+hao/w+aO1DaobPuzuFrJGdTNdV47j3jlk+5msD5YXyOpu1llnctVoYd13vui5fP8/6AAAOYigYqW64+PrXv775by4WpUY8NmID4SJNGwkXrWWukj8pD8uslzMSLq4t86jXKL8vWvtwcVwWjt8115d9lhvw4WBxUC97aZnp/Xg+m6F7hbi+i2MW1vtc6wMASGIoGKluuEiBYmu4OAWB1ATFJroVLk6v07zznY2yeUpOzVXdzE+Nefm1qHNjNf8txkG1LWtV67v4w9nFfehsy7VlHi01yvNdj3gY7lVrH5528b3pmFU70t6/dGxD05zOe3WNJK315WPfOVir1lec5yvLrOYt9ze9nsZeXIv99RV3e6Zpu3i9XFkfAMAWMRSM1E1fi2r/FG0ICc33zw6N1qFigz03fK1pcUxq0k5/JJ7ksDGPmZqw9O95pWHaPHZNE1Zs4xQY0n/jfiztQ29blpd5eczqr2+9D+EiN9/FPrTPUap6Pxb3LzXRp3HlMVlcXzGmmna0eX0blpmrWPDx/LZOXmf/utMmy+sDANgmhoKRuvlvLt71Q/SWPuGHu5NDwmU4AAC4FzEUjNT7Gy7iJ+CNr8jA3UnXrDsLAMAdi6FgpG7+m4t3fecCAAB4HjEUjFQ3XPzgBz8QLgAA4JWIoWCk3vu/uQAAAJ5HDAUjJVwAAABZDAUjJVwAAABZDAUjdXu4+NFHxW/wp+c2rPmpzfOzHvo/JXuYz8/NfjjmZ3m0zmlv2nXn513EazA8O2ThV8Xa45Y0nkXSepZFrsvlna/77T9Je3iexeWxOW+//50AALeJoWCkbg4XxRO6B37Hf81zKt7psyzSPvn50GeTGuF0OJeepr007Zo0tvWk89TMz6cvNef1PEvjlk3hIYaU6vqY9yFLPz1bPD17CgDzxM0/S3tYb31sin3yU7cAwI1iKBip5w0XleLJwYufGjcayfgMi6lZKua58rTiJcW21OOKZYanfsftmCs2b71tCWNT85eaznQMijsx8zzh2HS3czJPf997yF6A2BwupuO4FBCeduEY1kGxM26tdD6Wz0UVRKJ07jecxHk99bEp9m+y+dgBAAQxFIzUs38tqujVnp5OjU5qjlqN3EUzlBv283vl16LSV06qZnHNV0HSfLHJq14XDVpu+MMy64b0pLMt1XblYFG8jtscGtAr25kIF5fePu72u+kczqGsODb5XLSvz+64lXrb2gwep+3ZsI/hOqjXV/zvKl+71f8GAQA2iKFgpLrhIjVcm/6gOzdO5+ZnboTnWhMuLhuy1MQf52l80txs4Cr1dhyqDhTnaRfNaWsFnW3p7sOk3OdzuLi6ne+Doplf3odeU96b1nIZQM/jU4A4r3sKu2HBvXGrLF0bk3wuq2BYSNfcwthaDL+XxyZt9/k4r/2bJwCAlhgKRur2OxfVr0WdGqEqaKRm6l2Fi6V1N6Xtru8etFbQ25Zp2uI+TJbCxabtfM89d7iIx225GZ+OdTgxvXGrLJyvHFp6weJo7X4e7nyF6ix767EDAIhiKBip28LFD78xNeIfFeHi1NxUTfnSH85eNEN1Mz81cMWny1Vjta6ZKpv7UjWtFS5Or9O8852NzrZ09yHNF5vf2Cz2tvNgvrsRF/8+6p23pWmL+16ds6fdeXz8dz6+cXBnXHLtWLfCSD6fzQHp3Ib50zVRXT/lnZS23nFL2/tawikA8DJiKBip274WlcLFNE+ab67yk+Dw/tRQp/8e+q5Dkz5PO9S58YrjUrP1EBrwueGba3UzlRv887jy6zDx/ctmstiPsL7etlzuQ2gKw7Y8PD4e1j+vdHE7D641vPfu4lP4sH+9aUlv34tzEWeojmc9dnHcpH+sp+umCgfTgMZXwsI+FNPrYHK8Dtsrm4TrNKy32P56ewAANoqhYKSe/WtRtK27w8KrlYPH5Z0QAIDPUwwFIyVcvLT4yblPllmSrpPFuxYAAJ+PGApGSrgAAACyGApGSrgAAACyGApGSrgAAACyGApGqhsuUqAQLgAA4HWIoWCkuuHiBz/4gXABAACvRAwFI+VrUQAAQBZDwUgJFwAAQBZDwUgJFwAAQBZDwUgJFwAAQBZDwUgJFwAAQBZDwUgJFwAAQBZDwUgJFwAAQBZDwUh1w8XXv/514QIAAF6JGApGqhsufvM3f1O4AACAVyKGgpHqhosUKIQLAAB4HWIoGCl/cwEAAGQxFIyUcAEAAGQxFIyUcAEAAGQxFIyUcAEAAGQxFIyUcAEAAGQxFIzUnYaLp/3uzZv9m1wP+8fH3f7h8W2e8vgwv3+sh8fz/PnfZ3ne6b23jw/lmFy7adS8vGkdafFvH/cP8/TFccd5s2o7T+9fs7R/8f1j7dJWHrT3/aA3bVljfavHHhyO0eFYRk+7eXmX0wAAuE8xFIzUHYaLQ8N76qmPDf8cLmaPD1XT+jQ16A8P53HV68fp33ER5/HT+qZpD0UTf5iWGufD22meQ8P9tJuXU23ntL51jfSV/Uuvw7akJj28zC72PehNa6rWl7dvdbg4zFuvMweOeZnpPFTnDgCA+xRDwUjdX7hY2YxeNNFp3C7V4d0UJnZTEJh73DlcnMPB7NAgx/cvG/RGw93YznMY6bi2f3Wz35j/ZcLFllBxMO9vvc7y9fblAgDwbsRQMFJ3Fy5WNeiTiyb62ITn948Nc1zW+WtD7XARm/rLBv2yQW5u57XgMLm6f1W4aM1/uX1nvWlNaX35uEy1JQSkccf563Veew0AwH2KoWCkXi5cxKb1VHVjf+nWcJH+m9aVllGGi/6di/yv47TLZvhzDhfxmDUa/l6zfjHt2nlI0/MGVft4ZVzvTs+11wAA3KcYCkbqw/pa1HHc09NhSitcXApN9bHRvmyGL8NFaztXBaNr+3dq9pf1mvXNjfyK9bX0/7g8bkPj2AEAcJdiKBipO/yD7ssgsOqPmq80+/Uyz9PK5jd9Iv+wJlyk96am+rRd0/rX/jJSd//ek3AR1et8+7g779+0/F11XgAAuE8xFIzUXYaL3PDGT8VD89v8xDzOf5z3/FOoU4iYAkMx5lhp1ou/xcjLOjfL5+Wcx5wdAkYxfo3F/YvLi+8f9O8WLE9b1l/fdWF8XF+xfxuOCwAA71QMBSN1n+ECAAD43MVQMFLCBQAAkMVQMFLdcPH1r39duAAAgFcihoKR6oaL9J154QIAAF6HGApGqhsuUqAQLgAA4HWIoWCkhAsAACCLoWCkhAsAACCLoWCkniFcfDL2rIeXUj2nouXw7IqND5ubjI57jeJzRtZeE+nBhocxh6ofinh+lsflOehN61keNz/Do7288/5tW19v3EtMAwDYIoaCkbo5XHw0NWe7T453LnJj/8IBI61j88PeLm1+kvXR6LjXJDe78zlKTy5feb5SuKgDxayYVi2zN62nNy6FjvSydb5zCJrnncYtbXOtN+4lpgEAbBVDwUjdFi5+70v7h49+VH4t6tjgHD5NPTZm03v5k9XwFOfcFOVPW1vvT03f6RPlEFbm5cSaG6tJ9xPcOHYaE5vGpW3J1o5rhKp5etjE1ycdv5UHIB2vpeb4aVce33geetN61oy7/t7Tfrfqaej9cS8xDQBgqxgKRuqmcPHDb3xx/+VPqr+5CHcWuo3P09NpWt1Udj/5XnHnolzvpPqqVBF8kqVt6Y1L0+L+1K8nrzpc5GNXHecr5uM1V3naq7sMIcz1pvWsGXdxLU3q91rztPTGvcQ0AICtYigYqXcWLupGsgwXscmrQklY/pK6wUrrKodMywxN79K29MbVYw61rql9VTbcuSiV5+jw+nycHx6qa2RxWs/1ca1mfbSh7417iWkAAFvFUDBSz/61qNiQl43O1MjNISF/qh2mTQ3oOwsXnW3pjqu2mWWjDW9v3Oi0nta46+9V12dHb9xLTAMA2CqGgpF6hj/ofth/9IfxD7rPzc5j+CQ4/yrP3PhUASFN2xQuTq+naW8uv3ZUNlyTOpDkr8Ac5+ltS29cXne1nsp8d6Pevg9bOi7h/KVjVjW87eNSjSvOcymNXwp2rWlrzsPSMi+upcnbx12xnbtq3MXX7o56415iGgDAVjEUjNTN4eKzH310/G794aslRW+Tm/HDtIfHqfFJ/z52eOc/vp6mTSEk/TdNmhvBQ3N2CA/5degMi7GnFYZ5T3XenjgmLTv/wfixeV3alnpaPW6aGKYdpseGck1T+0GamtzFa2KyeFw6487XxVQLYaU1LVlaX2/c+Sdq5wrntrt/x+uwddJ7415iGgDARjEUjNTt4eKzz/LP0ebmJjVoqeF+dd00HOVmX5MPALyfYigYqdvDxSdfnkLFR3nA4VN+jRWvmHANALzHYigYqWe5c1H8WhQAAPBeiqFgpIQLAAAgi6FgpIQLAAAgi6FgpIQLAAAgi6FgpLrh4uOPPxYuAADglYihYKRuunPxw2988fj7+rEuHx7GeufnajiOUfFMiqnKB96FZ5w0nnORHMZvO6bnZ120x/WWeR677dfTLsc1nt9S/RqVawYAeC4xFIzUzV+LKp7QPWk90bgpPQ/gff/Jzhfch9XH8ZVIjfzSU7lTcz2fhvZ8U4M+hY4tx7RYTvPnZZeXWTzlfYP2uMN6TqprLgec+fW0nSPrBQCYxVAwUs8WLp52jU9oi6cHp6dbHxuxiydbTxWbt2JctdwwNjVS+ZPeqfk6fHpbLT80ZYdPmQ/jtnyaXIyLTV5nHzZtS1xmsNQIz2Mvet0PXNrvpca5uPYagS+NTW9tCRf19VyPXVzmdL6HGvyV4+b1zsr1V0EEAGCjGApG6hnCxbFJbjTsRYOWm+zQCC1+6p++BlI1i/O4+O/J4Ssk8fVCo5XGxaarft3z9HRa5kWDu7gPV5q+3jKPLprWozT/aw0Xp0BW73++Lhauw3Cul45pS3Fe8rVbXZMLy3z7uNvvpuu+uZ0da8fV67v2GgBgixgKRupl71zMn9q3GqalxrzxCW5q9NKs83/PUhA5N1NlY3Vu6OvG9FCN7W2oxz5HuOgu80iT2FOe99SYnw/hFNzCgYvX5bZjmtYxn6MpaEzX+byc3jKLu1Z5GevWuWpc43qr1++6AQBuEUPBSD3731wsCp/2ZgPhIk0bCRetZa6StjE2efVyRsLFtWUeaRL74vG5ONbhnJz/QPpY8RrcoFzf8jJTSIjnsxm6G1aNa1wri9cZAMCAGApG6tnDxfnuQtn456Y6Nj7F6zTvfGfjskE6NVB1Mz81W+XXouInyrHpq7ZlrWp9aZkX4aK5D51tubbMo7JpPJvvesTD8OFLxzY028VxT5dBPFbTvAsHp3VM1xzPNE/rHCUXy+xuW3qdAknj3F4Zl7QCR3HXZlrGbmE7AQDWiKFgpG4KF+2fog0hofn+2aHROlRs3uaGrzUtjklN2umPxJMcNuYxU6OV/j2vNEybx9bNW0uxjVNgSP+N+7G0D71tWV7m5TGrv771OsPFJDXfC8ekPreXxyYc19DAJ0vHs7gGqzEH15eZq1jwcczCyVsel0xjW9vROy4AABvFUDBSN9+5eNcP0Vv6hB/uTg4CAgAAcL9iKBip9zdcxE+rm58sw51J1+zCXQsAgHsQQ8FIvfd3LgAAgOcRQ8FICRcAAEAWQ8FICRcAAEAWQ8FICRcAAEAWQ8FICRcAAEAWQ8FI3R4ufvRR8Tv76bkNa35q8/ysh/5PyR7m83OzH5Lzud/2s6zL18z8zInl6+TwDIlt19H5Sdztcefp5X7cvn+X49ZN878TAOA2MRSM1M3honhC98Dv+K95TsU7fZZF2ic/H/psciM8H88NP82aw0EYFx9YmJr8NGn5Ojk8gG7LdZTWd1pHYzuXnqw+un+9cb1pveMCALBVDAUj1Q0XH3/88bZwUSmeOLzwLIpmw5caqHnc1DgV8ww+kbjYlnpcsczw1O+4HXOFxq67LWFsavjyp9zTMTh8ylwtPxyb7nZO5ulxM95baf9X7kh5nbSfVr0UHtIxS6vZEi6eduWxL8ZO272qid+wf4XeuGramuMCALBWDAUj9exfiyob7KdT45MavFZDdtHw5Yb9/F7RjKfmKa6jmndRmi82XdXropFMzVtcZpq32eh1tqXarsPXZ+LruM2hIbyynckHES7y8SmPyTX1dXJx3Uxa78Vj2Jy+oLhe8zVxPtdvH3f73XTNzCHw4lwM7F/WG7cwbc1xAQBYK4aCkXreP+jODdC5uZkb4bnWhIv5U+az1MQf55mavHoZl/NfqrfjUHWgOE8rlpf2qbWCzrZ092FS7vM5XFzdzvfBqQlesQ/puF87eUdrmujWezE4tqYvS+fsvP3xb4kuA+/CcjfsX6E3rpq25rgAAKwVQ8FIPW+4mJyauSpopKboXYWLpXU3pe2u7x60VtDblmna4j5Myn0+h4tN2/mBWNsMLx6zoLWs8x9dH6sxbo247BQu4nkq7nxV1u5frTcuTivnax8XAIC1YigYqdvCxQ+/MTXiHxXh4tTsVE350h/AXjRRdTM/NdzFp8RV89Rrws7K5r5UTWuFi9PrNO98Z6OzLd19SPPFT9Njw9vbzoP57kYZXt4Xaf9CI56OS3UMl/YvfRXpNG46vrs111KlNX3N8UzzFNdudY087eblXt+/8q7HrDeuv8w1xwUAYK0YCkbq9nCRPg0OVX6iG96fGur031Njfnz/XOcGKo5LjdhDaMDnZnCu1Z/05wb/PK78Wkt8/7LRLPYjrK+3LZf7EBrKsC0Pj1NDmP49r3RxOw/WNMN3LTXmp30LTfPR4v51xl3cnWg278dpVbO/tL7i3FZjkmJ6HNzdv+N2tE5eb9zoNACAjWIoGKln/1oUbevusPBBy0FAAAAA7lcMBSMlXLy0eCei8Qk4r0i6Ft7bW04AwGsQQ8FICRcAAEAWQ8FICRcAAEAWQ8FICRcAAEAWQ8FICRcAAEAWQ8FICRcAAEAWQ8FICRcAAEAWQ8FICRcAAEAWQ8FICRcAAEAWQ8FICRcAAEAWQ8FICRcAAEAWQ8FIdcPFxx9/LFwAAMArEUPBSLlzAQAAZDEUjJRwAQAAZDEUjJRwAQAAZDEUjJRwAQAAZDEUjJRwAQAAZDEUjJRwAQAAZDEUjJRwAQAAZDEUjJRwAQAAZDEUjJRwAQAAZDEUjNT9hYu3j/uHN2/2b3I97B/fHt+fvH18OL5/qN3TcUL2tN+FabnmGZ52x/d201zn+fLkzvqay0z18Hhl3KSa/vDQmKdpXmfa1lrcnsvlPT7M0+qx/XEAAJDEUDBSd3vnIgWJ3W63f7johKdGOTX3LamhD4njaXcOIE+70FRX8yWL67uYt1z/0rjHGCZy0FjX1KeAkFb3+HAZLuZpWQpM1XactiFNC9vcGwcAALMYCkbqbsPFobluBYn14SI10nPDfS1cLK7vNG97vUvjinAxoBUuSuU6i/2bLI/vHD8AAF61GApG6j7DRWj+66a52xxXoSHfVTi+THcxDl8LOlYMF731pWnzmHq9a8cNfBXpWriI+5Zc3LlYWGc9DgAAZjEUjNTLhYuiud7WZBcNcLj7cHAlXMT1LX2yH0JB0l3fad7L9fa3M8jbde1ORKkXLtJ6L7/aNG1fOM6tv/FojwMAgIMYCkbqLu9cnP8w+VhFQ1w1+bGpr0JD1AsX3fV1ltnfztLFnY0rlsJFvgOzIiDU49eOAwDg9YqhYKTuL1w0mvmyMX/mcHFtfUvL7I1L06pG/trXnGqt+XOYWdi/KN2hiHdR1o4DAOB1i6FgpO4rXKSmfL4LcGyGz38r8bDfTc17cafgWIdGOn4taKrQTOevA+X3U8N+nu8h/cpTNX9c3+PbhWVe2c7HpzD9WItfmapc3A2Zv04V11lPy5PDsYnB5so4AACYxVAwUt1w8fHHH7+bP+gGAAA+dzEUjNRd/s0FAADw+YuhYKSECwAAIIuhYKSECwAAIIuhYKSECwAAIIuhYKSECwAAIIuhYKSECwAAIIuhYKSeIVx8Ep4FER4+967k5zr0n+NweCbF9mc9jI7jeZTPIDm+edX8rJL2eTs/V+Ryem9az/K4+NyUy30479/l+kanAQBsEUPBSN0cLj6aGqndJ8c7F7mxf+GAkdYRHpA3ausTs2ej47hNbqDn8/60Kx6S2JMa/TRr67wVTzKvltmb1tMbN29LlqaFhx3mhyDOE6dp8aGLo9MAALaKoWCkbgsXv/el/cNHPyq/FnVscA6fph4butRIpU9W62Yqf9raen9q0E6f/oawMi8nVmjeup/gxrHTmNhsLm1LtnZcI1TN08Mm8hzSOdl4UFvh4mlXnrM4T29az/pxT/tduNbK+Z5nGgDAVjEUjNRN4eKH3/ji/sufVH9zEe4sdBufp6fTtNSEx09cu59Sr7hzcdHQVV+VKoJPsrQtvXFpWtyf+vVEuHhm+XxU526li2tiUpzrHCLPwaA3rWftuDRfvC7q7YuvR6cBAGwVQ8FIvbNwMTfec5XhIjZkVSgJy19SN1h1I5eXGRrUpW3pjavHHGpdA8qNnunOxeF8ns/dw0N13S1O67k+Ll87VRDthYTRaQAAW8VQMFLP/rWo2JCXjc7UdM0NVf4EOkybmsV3Fi4629IdV20zn6+tTfSa+XvzbF3frB6X735VwSIp5yuv+dFpAABbxVAwUs/wB90P+4/+MP5B97nZeQyf2uZf0JkbnyogpGmbwsXpdWr2L792dNEI1oEkf13lOE9vW3rj8rqr9VTmuxv19rFVOtbhmkjnoWqirx3ri2uiksYvhcXWtIuv1jXU4/L/BhY28O3j7rx/03W3C+NGpwEAbBVDwUjdHC4++9FHx+/Bp6q+ApKb8cO0h8ep8Un/PjZXh+bsOG0KIem/adLcJB4at0N4yK9DU1aMPa0wzHuq8/bEMWnZ+Q/Gjw3q0rbU0+px08Qw7TA9to7XGl42SEHvdJyr62yydKxzQ38al+p8js7X2lQLYaU17XStNU7s4rhi++cK10tv/0anAQBsFEPBSN0eLj77LP8cbW5uUjOVGm7dNB+y3NBr5AGAD08MBSN1e7j45MtTqPgoDzh8yq/p4gMnQAMAH6gYCkbqWe5cFL8WBQAAvJdiKBipbrj4+OOPhQsAAHglYigYKXcuAACALIaCkRIuAACALIaCkeqGiz/7sz87hYv07zlc/NM//VMOF//2b/+WKwUMAADg/RZDwUitChd/9Ed/dBEu/uVf/mX/w2988fj7+rH6Dxaj7/xcDcfxeczPP9l6PHvj1kyb6uL5GMuK52NM1X1+y+mXqnrTAAC2i6FgpLrh4s///M+ncPE/7f/4j/94n/5dh4t01yI/oftH5zsX156EfJKeFfC+N0IvuA+rjyNd6SF66RRtPZ69cb1pKRzOl0QKDEtP/a4tzzsFiPphfKdrrjcNAGC7GApGqhsufvzjH+9/4z//n/d/8id/kmf87d/+7VO4SH9vcQoXf/jvU1PVeL5FftjY/Klqerr1sRm7eLL1VLEpKsZVyy2e+v02N3rpE+LDJ/7V8kPjVX4yvP5ZHItPXO7sw6ZticsMlprheawecpvRsNYb1w4X4dra0Owvh4tSmm9pkb1pAABrxFAwUt1w8Vd/9Vf73/iP/0v+SlQKGt/85jf3u93u9Mfch3BxbJIbDXvRaOUmOzRji41X+qpH1aDN4+K/JzlYFK9jsxc+1U3jYhNfv+55ejot86IBXNyHzrYkvWUeLTW1aX7hYrteSOjpjWtOy9fo8v8mlsznda6l87t5ewAANoihYKS64eKnP/3p/jf+i/81z5SCxhwu5q9EXb1zUX26XzRMS435NKZutudPZOf/nqUgcm6oyubq3NDXjduh1jV+9djnCBfdZR5pFJ/X6PHsjWtNe/u4C9fVFCKHTmJ5XZ90rrfuNACAlWIoGKluuPjFL36x/8J/+b/t//Iv/3L/k5/8ZP+tb30rh4v5rkX6lagULtY06bn5qe8etJqhTrhI08oh68JFa5mrpG2MTV69nE5Dt7gt15Z5NNoM0zZ6PHvjWtMuzvtgw99cb+86Hr3GAQCCGApGqhsufvWrX+2/8F/97/muRbqL8e1vf3v/la985XTXohUuzncXqk9fW+Hi9DrNO9/ZCI340anRqpv5qaEqvxZ13pb5bzEOqm1Zq1pfWuZFuGjuQ2dbri3zaKmpne96xMPAdaPHc2lc0pr2NIXv83vTNVEtuPh7nJN07YT/HRXX1Vnz7uBRbxoAwFoxFIxUN1z8+te/3n/hv/4/crD42c9+VoSLFCx+9FHr60YhJDTfPzv/7GrZYPe+NhTHpCbt9EfiSQ4b85jHw/rnlYZp89hqc5qKbZwCQ/pv3I+lfehty/IyL49Z/fUt4WKbw9/lxCrP+9Lx7I3rLrO6zsrlHs9v6+SlQHEa1woK09hG4DjoTQMAWC+GgpHqhou/+7u/23/hv/k/c7j4+c9/vv/Od76z/+pXv3oKF/fwZO7eJ8twV3KAcIcBALhfMRSMVDdc/MM//MP+C//t/5WDxV//9V/vf+d3fieHi7sIFvETYp/a8j5I16xbTgDAHYuhYKS64SI9z+ILv/V/79Mfdv/N3/xNES4AAIAPSwwFI9UNF+knZ//Df/f/5GCR6rvf/W4OFwAAwIcnhoKR6oaL9LcVc7j45S9/mcPF1772tTwRAAD4sMRQMFLXw8V////mYJF+lvZ73/uecAEAAB+oGApGqhsufv/3fz+HixQs0gThAgAAPlwxFIxUN1ykX4RKL+YJzXBR/T5/em7Dmp/aPD/rof9Tsof5/Nwso+KzQ7b9DOzyNRqWefFLZfO07dfseX3t7Tw8k+NyudfGAQCsFUPBSHXDRfp/18JFfBL1yO/4r3lOxTt9lkXaJz8f+t5KD7w7nb70U7Arf7Y4N/LzwGlc/SDHeVKaL06b17f1ms0BIazv8idrDw/Kq5d7fRwAwHoxFIzU84aLyvz04/YnvAfNJiw1SfO4qVkq5rn6JOO2YlvqccUyw1O/43bMFZu33raEsan5zE91no7B4VPmavnh2HS3czJP10OOWP8k6/K6LMc97cJ5WQifW8NFoRES0nlPb3WX2xgHALBFDAUjdXO46DfYT6dGKDVH8RPe2UWzlJd3fq9oxqf/v4vrqOZdlOaLTWX1umgWc8MflpnmbTZsnW2ptisHi+J13ObQuF7ZzkS4GDc36GvU12XxOp/fhWv+qBsClpyWW40N10FzuUvjAAA2iqFgpG4PF1Fucs4NztwIz7UmXFw2gKmJP84zNf71MtY0jPV2HKoOFOdpxfLSPrVW0NmW7j5Myn0+h4ur28mlU2PdP2b52FZBrae+LuPrt4+7sPwpQBfn+qAZAtaq7kDE8NtdbjUOAGCrGApG6nnDxeTUCFVBo9WMJ3Wz1G3MOw1918K6m9J213cPWivobcs0bXEfJuU+n8PFpu1ktXz3a0OwSBbP0eRiWuP66IaAFeL4w52vUJ19uXW9AMDrFkPBSN0WLupGfHJqbqqmPDVIa8LFRTM/NdzF16KW1tdVNvelalorXJxep3nnOxudbenuQ5ovfhIdm8Xedh7Mdzca/SwN+fh2DtbS8SzuTkzncxeu3addPEfTOWssf+m6LL/mN0vnPdxtSddLdW3NyuWuHwcAsEYMBSN1e7iYP009VgwQh0bq+P7UUKf/Hvqw1BSV4+JXWeK41Ig9hAZ8bgbnWv1Jf27wz+OKwFK8f9loFvsR1tfblst9CE1h2JaHx6lxTf+eV7q4nQfCxQaN63P18SzGhgY+qc5RHHtxl6FY3/Faa5283vqycJ3GAHF1HADAejEUjNSzfy2KtnV3WPig5SAgAAAA9yuGgpESLl5a/JTbV1Zet3QtuOUEANyxGApGSrgAAACyGApGSrgAAACyGApGSrgAAACyGApGSrgAAACyGApGSrgAAACyGApGSrgAAACyGApGSrgAAACyGApGqhsuPv30U+ECAABeiRgKRsqdCwAAIIuhYKSECwAAIIuhYKSECwAAIIuhYKSECwAAIIuhYKSECwAAIIuhYKSECwAAIIuhYKSECwAAIIuhYKSECwAAIIuhYKSECwAAIIuhYKSECwAAIIuhYKSECwAAIIuhYKSECwAAIIuhYKTuLFw87Xdv3uzfpHp4PLyzO75+87B/fHrcP8zT0+u3eZbs7ePD8f1D7Z6OE07CsquxF9Med/uHaYZ6mYfaTXOvWV/LcT3HfZs9Phzei8s8LC9u16HSdp3GnOa7Znnf6/2Yl7/G+dwcjkk0Om2NtM3ldm7fv96xzvO8jdfaLl8Tp+U+Ha4PAIAPTQwFI3V/dy5ajdvU6O3Ce6kx3O1aDd7UIFaN+8GhcTw14tM6zo1tNe3YVM7Lfnwom9XHh9gQL62vI+3ftMy4LfH1065cX2rEz81vWPeGBjcFkWLfwzZfNurr5Ob8vNHFMkanrVMdh8no/vWPdZiWllmElsttAAD4EMRQMFJ3HC5Cg1c1oYcGf5p+0di33ps0mtjUdOZGsjEtmsNF3YgeLKyvJ60vBaNjN5yWv5uWfe63z+vJdydOXfNkGpsb5xyARpvbcpt7zXdPL2SNTlslHYN4TC6s37/FY33lmkhSEBk5bgAA9yyGgpG6v3CRGufU5KUGb2q8UwN3CgJx+uSy4W83q8X42bGBbE4L5q8fXX6VKhlrjtN6c5N93Je4DfM+pfW2mtc0b3tb1qn397C8eR/DHYArypBQvh6dtsa1pn7L/i0d63oZTVdDDgDA+yeGgpF6uXBx/HpRbOzWNcWHhj03eI/TMuZ/H/u4ovG7+IT5JcLFYZsvg0wyHi5yc3psduM2zH+PkIJV/bcZSZp3HrdVHtvd3ml/Vt4RGQ0QvWlrpCCwtO9b92/pWLfOR6644nT+tp57AIA7F0PBSHXDxaeffvr537lIDeDUtM1NZ/pv+trQ3Nif7yQcq2jwqmY/NPJlCAkNZGNaVP/NRWlhfT1hnqenQ7NaN7Pzv+P72TT2sL/rQ8AsN8nFsWpb2+yX85XHYXTaGkvhYmT/Fo914zxehMvTuQAA+HDEUDBS9/e1qEkOEMfGLTV9pz++Dl+JmpVN31Kzn5rx0JSmxjA053WAiE1nPa1s+JfW19GYpwwXYX1pf0/LT/sQGvMNzW0+ntVxO0jLXFrfweH4Xzb0b+OvJ03jyj+4H5u2Rjo39fEb3b/Vx3rSDBfNdQIAvL9iKBipuw0XpwZyDgKp+ZvvVhybuvxpdX5vas6n5u90NyPUuRFNDeP8ftUoxmWnOi5/bqzrSpOXpnXDxYZ9mPvW3DhP+/+Q/zvVccLh/fPrRfW+5QqNczG9Oi6TpXDRHTc6bY26qR/cv3j+6mOdX+brbh43VXUAYgAFAPhQxFAwUncZLmDZ5V2Fz989bAMAwPOLoWCkhAveO+muQ/cO0Ut7WvH1NwCA91AMBSMlXAAAAFkMBSMlXAAAAFkMBSMlXAAAAFkMBSMlXAAAAFkMBSMlXAAAAFkMBSP1DOGi8/yIdyE/16D/M6GHZ0ts/ynR0XGsNV9LrWPcm9Z3eiZIY+zotLb4v4VjNZ6PsbTMl5gGALBFDAUjdXO4SA3YqX/Kjf0LB4y0jmd4etnjw1gjNjqO6+ZrqXWMe9N6ip+trR7ANzpt2RQu4hPOq2s1P7hvfl39nO1LTAMA2CqGgpG6LVy0mpnje8Wn/NN7+ZPV0Hjlpih/2tp6f2rsTp8ah7AyLydWaN66n+DGsdOY2KQubUu2dlwjVM3TwyayQi9AbA0XT7vyvMTxo9PWSuc/nvtyGWUQeYlpAABbxVAwUjeFi7p5ysKntd3G5+npNC0tJ4aUHBLmBafmPq5kxZ2Lcr2TfEfl/F4RfJKlbemNS9Pi/tSvJ8LFmIvzF/SmtRTnMwfFc2gYnbZWva291y8xDQBgqxgKRuqdhYu58Z6rDBexkatCSVj+krrButzOaZkhNCxtS29cPeZQ2xtQLvUa5O3Nczpn5/Pz8FBdW0PTVmhcp/W2x9cvMQ0AYKsYCkbq2b8WFRvystGZmrU5JKTGq7hzUC7ncw0XnW3pjmvsO8+j1yDf2jyPLnvzehvXR7mM8rp+iWkAAFvFUDBSz/AH3SEIVI16nJZ/eWdufKqAkKZtChen19O0N5dfO7poBOtAMjV+xdeblralNy6vu1pPZb67UW8ffRfnL1iatuZYp3mWAuHWaRdfravUf7ORvH3cFf9b2YUZXmIaAMBWMRSM1M3hIjU0D+HrI0Vvk5vxw7SHx6nxSf8+dn/nP76epk0hJP03TZqbxEPjdggP+XXoGouxpxWGeU913p44Ji07/8H4MaQsbUs9rR43TQzTDtNjs7mm4eUsB9CF49mbliwd6/P1NFUMqZPRaadrbfHETtMvxkx6/1t5iWkAABvFUDBS3XDx6aefXg8Xk1Pjlxqq1HDrpvmQ5YZeIw8AfHhiKBip2+9cpDBx/JT28Cm/posPnAANAHygYigYqdvDBQAA8EGIoWCkhAsAACCLoWCkhAsAACCLoWCkhAsAACCLoWCkhAsAACCLoWCkbgoXxbMATrX8YDGuOz9Xw3F8HvPzT7Yfz/O5iL+A1nieSvHLUaPrC8tdeq5GrvrX2HrjAAC2iaFgpG6+c1E8oXvSe7pyIT0r4H3/Oc8X3IfVx5Gu9AyWdIq2Hs8cLOZzW/z07NTMxya+ugZuWd+8mBTa4xPB52Vm4aefk944AICtYigYqWcLF0+7xvMtiqcHp6dbHxuu1CCd3j9WaNDKcdVyw9jUSOUH+E3N1uFT5mr5oQkr77I0tnXB4pOaO/uwaVviMoOl5nQeGw8X190U1tI5XDjg6Xy0Jm0PF+Ga7IbWMtysHwcAcF0MBSP1DOHi2CQ3Gvai8clNdmi4Fhuh9DWPqmGax8V/Tw7rjq9jQxeasDQuNvH1656np9MyUyNZfDK8uA+dbUl6yzwSLp7XULjI11t5jdWWlrt5fad1tf+3NLsIMyvHAQCsEUPBSL3snYvq0/2LpqjVIU9j6mZ7bqguGqupfdutCBdzQ17WukasHvsc4aK7zKOhZphFNx3PpTsXq8//dW8fd+F6nMJnc3XTdVOF4jXjAADWiqFgpJ79by4WpUYsNkYD4SJNK4esCxetZa6StjF+al0vZyRcXFvmkXDxvG49ns3xnetq6/ourpfquspftauCRXJtHADAFjEUjNSzh4tTEEiNTmyiW+Hi9DrNO9/ZCI340amBqpv5qbkrvxZ13pb5bzEOqm1Zq1pfWuZFuGjuQ2dbri3zaKk5ne96xMPAdduOZzqX4bpO11l1TSbNu3VHS+sr/h4neNrF96b1V9fI0t989MYBAGwVQ8FI3RQu5sasrkN/c2i2L98/OzRah4oNdr3cOC2OSU3a6Y/Ekxw25jGPh/XPKw3T5rFr2rBiG6fAkP4b92NpH3rbsrzMy2NWf31LuNgmN+bF8SzP++LxTCHwNKYVIqZz1Qgc/fUdz2/r5FXX52mWYjvmal/zqVwXAMAtYigYqZvvXLxrS58Qw93JQWH5bgcAwLsWQ8FIvb/hIn5i2/gEGe5OumbdWgAA7lgMBSP13t+5AAAAnkcMBSPVDReffvqpcAEAAK9EDAUj5c4FAACQxVAwUsIFAACQxVAwUsIFAACQxVAwUreHi+p5AOm5DWt+avP8rIf+T8ke5vNzs/TMzwdpXydrr7WW83Mr4nUdn0ey9P6xVv86VBhb/PrZtWUubQsAwHYxFIzUzeGieEL3wO/4r3lOxTt9lkXaJz8fetdSAEinqHWd5IfkzefvaVc+6PCKtNz209PDw+rSz8uewsDU6MdgsOHaSQFonjVt83m9/WUubwsAwHYxFIzU84aLSvGk7YWmpxkc4jMsps6pmKe6U7K2Vyy2pR5XLDM89Ttux1yxWextSxibGsX8Cfh0DIo7MfM84dh0t3MyT4+bwUHrWirfqxr1nuncrAsiy8tM52rteXrahXPdCSX9ZW7YPwCAhhgKRurZvxZVNthPp8YuNUXtT4GrhjAv7/xe+bWoqXmK66jmXZTmi01X9bpo7HLDH5aZ5m12c51tqbYrB4viddzm0BBe2c5EuFh2PVy052l5+7jb76brYg56S8e71+yvXVeWr5mF/x0FvWVuCTMAAC0xFIzU8/5Bd9VUz43wXGvCxWWDlJr44zyNT5PXNFT1dhyqDhTnacXy0j61VtDZlu4+TMp9PoeLq9v5WhWN9/JxaTXe9Xu95jy6DLWX4/L5qsLfydJ1syCFmfP+TKG8NbSzzO62AACsFEPBSD1vuJic7gJUQaPVjCefR7hYWndT2u767kFrBb1tmaYt7sNkKVxs2k4uXA8X4VhfkcJFPBfF3a1JDh+9ZW08lxfbufKaS65uCwDASjEUjNRt4aJuxCenJqlqypf/OLZqCOtmfmqoik+Ql9bXVTb3pWpaK1ycXqd55zsbnW3p7kOa79yozn+LcdDbzoP8CfVpG4ha10JxR2A6L7vqGlw8ntV18LSL5286Z1dOQB1GZuUdkbO4/HwdNJbfWuaabQEAWCuGgpG6PVycvqZyqPLT3vD+1FCn/x76oEOTPk871LlxiuNSI/YQGvC5GZxr9afDucE/jyu/8hLfv2w0i/0I6+tty+U+hOYxbMvD49Twpn/PK13czgPh4tLhb1oWjllxjV42573jWZzfeYbGNV+fo3xNVcHz4HittVZWnffLWRrLXLUtAADrxVAwUs/+tSja1t1h4YOWw0D7jgYAwD2IoWCkhIuXFj+Rbn6azauRrgW3nACAOxZDwUgJFwAAQBZDwUgJFwAAQBZDwUgJFwAAQBZDwUgJFwAAQBZDwUh1w8Wnn34qXAAAwCsRQ8FIuXMBAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMlHABAABkMRSMVDdcpInCBQAAvA4xFIyUOxcAAEAWQ8FIdcPF/GKeIFwAAMCHa+77R0u4AAAAsrnvHy3hAgAAyOa+f7SECwAAIJv7/tESLgAAgGzu+0dLuAAAALK57x8t4QIAAMjmvn+0hAsAACCb+/7REi4AAIBs7vtHS7gAAACyue8fLeECAADI5r5/tIQLAAAgm/v+0RIuAACAbO77R0u4AAAAsrnvHy3hAgAAyOa+f7SECwAAIJv7/tESLgAAgGzu+0dLuAAAALK57x8t4QIAAMjmvn+0hAsAACCb+/7R6oaLFCaECwAAeB1iKBipbrhIQUK4AACA1yGGgpHytSgAACCb+/7REi4AAIBs7vtHS7gAAACyue8fLeECAADI5r5/tLrh4nd/93eFCwAAeCViKBipbrhI/0+4AACA1yGGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGglTf//73L97rvS9cAAAAWQwFqVKIqINE6725hAsAACCLoSDVHCTmMFG/rku4AAAAshgK5oqBohcsUgkXAABAFkNBrDXBIpVwAQAAZDEU1HUtWKQSLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpESLgAAgCyGgpHaHC7SAKWUUkoppZRqVbIqXAAAAFyzKlwopZRSSiml1JYSLpRSSimllFLPUsKFUkoppZRS6llKuFBKKaWUUko9SwkXSimllFLqbupLX/qSeg9rPn/ChVJKKaWUuptKjSrvj/RcPOFCKaWUUkrdZc3hovVMBXVfNT90W7hQSimllFJ3WTFctKar+ynhQimllFJK3XW1wsWbN2/89w7/K1wopZRSSqm7rjpczI3sS9eb6f9a76vlEi6UUkoppdRdV+vOxUtXChZvfutQremqLHculFJKKaXUe1Gf952LGCzevPmt5jyqXcKFUkoppZS66/o871wUweJKuEghp67WfO+y4nbF7Yzv1/PHf7fmadU8n3ChlFJKKaXuuj6vOxdTK706WKRqbceabXup7W9VXNe19abp9Txbt1W4UEoppZRSd12fx52Lqa3eFCxStRrvNc341ob9lorrurbeNL2eZ+22zvMJF0oppZRS6q7rpe9cTC315mCRqrUdreZ8rvq9tfPE/8Z54nv1+3F66991zdPqeXpjWiVcKKWUUkqpu67nuHMxtd+L748Ei1Sp8a6rnt56Hd9fO09vTO/91nLmas239P61mucTLpRSSiml1F3XrXcuplb6EBym/2u+PxAsUrW2I76X/l1Xa5753/H1mnnmf8eK883TW/+O1ZtnacxSCRdKKaWUUuqu69Y7F0WAOAaM/K/4/sZgkarVePca9db79Tzz663ztF7X77Wmz+/XFafFeZdqnk+4UEoppZRSd10337mYgkMRJOpgkepzCBfz65eYp/W6fq81va41y+yVcKGUUkoppe66br1zkeoiYMQaCBaprjXz8+u56vd78yz9uzUtVpxvnt7691LV86wZk2qeT7hQSimllFJ3XbfeuZirGTAGg8X7UqPHaq6t44ULpZRSSil11/Ucdy7mKgLGBx4sUqVwMB7G1o+d5xMulFJKKaXUXddz3bmYKweMVxAs3kUJF0oppZRS6q6rdediDhj+e1//FS6UUkoppdRdVytcqPss4UIppZRSSt11zeEiNa7q/ku4UEoppZRSd1upUU0Nq3p/SrhQSimllFJ3WalRVe9fzedPuFBKKaWUUko9SwkXSimllFJKqWcp4UIppZRSSin1LHURLpRSSimllFJqtE7hAgAA4Db7/f8P5WRblnCQpa8AAAAASUVORK5CYII=" InformativeScreenshot="b8023e62c8dab4c1b8f12135ca6434a5.png" Reference="_rg2LhDN2kaxZz0ryAvJuA/YfnjMJiQSE2LMKQzVqKZWw" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfMmens' title='Lançamento de Produção *' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Visible" WaitForReadyArgument="Complete" />
+                  </uix:NCheckState.Target>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </uix:NCheckState>
+                <FlowStep.Next>
+                  <FlowDecision x:Name="__ReferenceID0" Condition="[ErrorMP]" DisplayName="Teve Falta de Materia Prima ?" sap:VirtualizedContainerService.HintSize="160,87" sap2010:WorkflowViewState.IdRef="FlowDecision_1">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <av:Point x:Key="ShapeLocation">330,566.5</av:Point>
+                        <av:Size x:Key="ShapeSize">160,87</av:Size>
+                        <av:PointCollection x:Key="FalseConnector">490,610 580,610 580,678.5</av:PointCollection>
+                        <av:PointCollection x:Key="TrueConnector">330,610 150,610 150,788.5</av:PointCollection>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <FlowDecision.True>
+                      <FlowStep x:Name="__ReferenceID1">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <av:Point x:Key="ShapeLocation">50,788.5</av:Point>
+                            <av:Size x:Key="ShapeSize">200,83</av:Size>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Sequence DisplayName="Business Exception" sap:VirtualizedContainerService.HintSize="200,83" sap2010:WorkflowViewState.IdRef="Sequence_32">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="423,132" sap2010:WorkflowViewState.IdRef="MultipleAssign_2">
+                            <ui:MultipleAssign.AssignOperations>
+                              <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
+                                <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_11">
+                                  <ui:AssignOperation.To>
+                                    <OutArgument x:TypeArguments="x:Int32">[TransactionNumber]</OutArgument>
+                                  </ui:AssignOperation.To>
+                                  <ui:AssignOperation.Value>
+                                    <InArgument x:TypeArguments="x:Int32">[io_TransactionNumber]</InArgument>
+                                  </ui:AssignOperation.Value>
+                                </ui:AssignOperation>
+                                <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_12">
+                                  <ui:AssignOperation.To>
+                                    <OutArgument x:TypeArguments="x:Boolean">[BusinessBoolean]</OutArgument>
+                                  </ui:AssignOperation.To>
+                                  <ui:AssignOperation.Value>
+                                    <InArgument x:TypeArguments="x:Boolean">True</InArgument>
+                                  </ui:AssignOperation.Value>
+                                </ui:AssignOperation>
+                              </scg:List>
+                            </ui:MultipleAssign.AssignOperations>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ui:MultipleAssign>
+                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="423,143" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Verificação Dados&quot; + &quot; Linha:&quot; +TransactionNumber.ToString + &quot; Registro:&quot; + TransactionField2 + &quot; Boolean:&quot; +BusinessBoolean.ToString]" />
+                          <ui:WriteCell Cell="[In_config(&quot;Register&quot;).ToString + io_TransactionNumber.ToString]" DisplayName="Write Cell Workbook" sap:VirtualizedContainerService.HintSize="423,116" sap2010:WorkflowViewState.IdRef="WriteCell_1" SheetName="[In_config(&quot;Sheet&quot;).ToString]" Text="[&quot;Pendente: &quot;+TransactionField2.ToString]" WorkbookPath="[In_config(&quot;filepath&quot;).ToString]">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ui:WriteCell>
+                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="423,143" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Passou no 'Business' o ID - &quot; + in_TransactionItem.Item(&quot;Id&quot;).ToString]">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ui:LogMessage>
+                          <Throw Exception="[new BusinessRuleException(&quot;Sem Materia Prima - Redirecionando para o Set transaction Status&quot;)]" sap:VirtualizedContainerService.HintSize="423,91" sap2010:WorkflowViewState.IdRef="Throw_1">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </Throw>
+                        </Sequence>
+                      </FlowStep>
+                    </FlowDecision.True>
+                    <FlowDecision.False>
+                      <FlowStep x:Name="__ReferenceID2">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <av:Point x:Key="ShapeLocation">480,678.5</av:Point>
+                            <av:Size x:Key="ShapeSize">200,83</av:Size>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Sequence DisplayName="Registrar - SetTransaction" sap:VirtualizedContainerService.HintSize="556,1401" sap2010:WorkflowViewState.IdRef="Sequence_29">
+                          <Sequence.Variables>
+                            <Variable x:TypeArguments="x:String" Name="Resp" />
+                          </Sequence.Variables>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="0.4" DelayBefore="0.4" DisplayName="Click 'Registra [F10]'" sap:VirtualizedContainerService.HintSize="494,158" sap2010:WorkflowViewState.IdRef="NClick_17" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="fd1c3bbd-178b-4b85-9a1a-2819fdc10a7e" Version="V3">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable CvElementArea="895, 104, 120, 31" CvTextArea="932, 114, 68, 14" CvTextArgument="Registra [F10]" CvType="Button" DesignTimeRectangle="895, 104, 120, 31" DesignTimeScaleFactor="1" ElementType="Button" FriendlyName="'Registra [F10]'" Guid="5d58fdf5-a206-45f3-ad62-e284b66b1912" ImageBase64="" InformativeScreenshot="ad115dbf4e64a885411b88d8c65ff4b0.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfBpro1' title='Lançamento de Produção *' /&gt;" SearchSteps="CV" TargetType="ComputerVisionBased" Version="V2" Visibility="Interactive" />
+                            </uix:NClick.Target>
+                          </uix:NClick>
+                          <uix:NCheckState DisplayName="Check App State 'Lançamentos de Produção'" EnableIfNotExists="False" sap:VirtualizedContainerService.HintSize="494,712" sap2010:WorkflowViewState.IdRef="NCheckState_7" ScopeIdentifier="fd1c3bbd-178b-4b85-9a1a-2819fdc10a7e" Timeout="5" Version="V3">
+                            <uix:NCheckState.IfExists>
+                              <Sequence DisplayName="Destino aparece" sap:VirtualizedContainerService.HintSize="450,493" sap2010:WorkflowViewState.IdRef="Sequence_53">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" DelayAfter="0.4" DelayBefore="0.4" DisplayName="Keyboard Shortcuts" sap:VirtualizedContainerService.HintSize="388,180" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_25" Shortcuts="[d(hk)][k(esc)][u(hk)]" Version="V3" />
+                                <uix:NClick ActivateBefore="True" ClickType="Single" CursorMotionType="Smooth" DelayAfter="0.4" DelayBefore="0.4" DisplayName="Click '&amp;Sim'" sap:VirtualizedContainerService.HintSize="388,158" sap2010:WorkflowViewState.IdRef="NClick_18" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="fd1c3bbd-178b-4b85-9a1a-2819fdc10a7e" Version="V3">
+                                  <uix:NClick.Target>
+                                    <uix:TargetAnchorable CvTextArgument="Sim" CvType="Text" DesignTimeRectangle="116, 74, 75, 25" DesignTimeScaleFactor="1" ElementType="Button" FriendlyName="'&amp;Sim'" FullSelectorArgument="&lt;wnd aaname=' Sim' cls='TBitBtn' title=' &amp;amp;Sim' /&gt;" FuzzySelectorArgument="&lt;wnd aaname=' Sim' cls='TBitBtn' title=' &amp;amp;Sim' check:text='&amp;amp;Sim' /&gt;" Guid="ab1bed79-24c8-47d6-92f3-89da710cac36" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAE8AAAAdCAYAAADrcjF6AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFPSURBVGhD7ZThccMgDEYZ1n+8RUbxbl7AGyQo6dfKquBQIAptZN87QEDOvHx2Oo7jGjxHyOvgW96yLEEjqry46te6rnV5+74HCtu2tclDLfjBLC+lFG1uCZM8vtGDlG+t/m7gYdrXlsSlywNtfgamTB4Xl9JFXfNOpk3eSZxRHh0KyDofj2Kq5OVjd4mrjUeC354meT3iiFf/sRpTJK9XHFF7NsxRC/iYr20Be9ySlx+zWO8VByBDCsGY10t9Cy7Jy8d5iMm3Wh8gTqLJKQmzngvrXZJ3EvQl8N7j9YHiCE1OSRjvW/BJXhZzEiXFEZ3y5LNpcrSa7LeA9X7fPCmQMyh1dCgg67yt9S24JA+oAgeJ8wQe3JIHTgJfkDiJtn4UrskDd4F/MHEAHszJw8ZPbwn31/Y/0SSPFgU6VXk0GdQpygva+CUvsBPynua43gAxw8LhaffjywAAAABJRU5ErkJggg==" InformativeScreenshot="4ba114b446676d5fdc1d387b4c2a9a03.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfMens' title='Lançamentos de Produção' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                                  </uix:NClick.Target>
+                                </uix:NClick>
+                              </Sequence>
+                            </uix:NCheckState.IfExists>
+                            <uix:NCheckState.IfNotExists>
+                              <Sequence DisplayName="Destino não aparece" sap:VirtualizedContainerService.HintSize="450,106" sap2010:WorkflowViewState.IdRef="Sequence_54">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </Sequence>
+                            </uix:NCheckState.IfNotExists>
+                            <uix:NCheckState.Target>
+                              <uix:TargetAnchorable DesignTimeRectangle="3, 26, 973, 108" DesignTimeScaleFactor="1" FriendlyName="'Lançamentos de Produção'" FullSelectorArgument="&lt;ctrl name='Lançamentos de Produção' role='client' /&gt;" FuzzySelectorArgument="&lt;ctrl name='Lançamentos de Produção' role='client' automationid='' check:text='Lançamentos de Produção' /&gt;" Guid="49a6f328-20aa-4848-a6f0-c0e745cf1fa7" ImageBase64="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" InformativeScreenshot="ea0efb3f075dc6f95295159854b25138.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfMensat' title='Lançamentos de Produção' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                            </uix:NCheckState.Target>
+                          </uix:NCheckState>
+                          <Delay Duration="00:00:25" sap:VirtualizedContainerService.HintSize="494,91" sap2010:WorkflowViewState.IdRef="Delay_13" />
+                          <ui:WriteCell Cell="[In_config(&quot;Register&quot;).ToString + io_TransactionNumber.ToString]" DisplayName="Write Cell Workbook" sap:VirtualizedContainerService.HintSize="494,116" sap2010:WorkflowViewState.IdRef="WriteCell_2" SheetName="[In_config(&quot;Sheet&quot;).ToString]" Text="[Registro]" WorkbookPath="[In_config(&quot;filepath&quot;).ToString]" />
+                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="494,53" sap2010:WorkflowViewState.IdRef="LogMessage_10" Level="[UiPath.Core.Activities.LogLevel.Warn]" Message="[&quot;Passou no 'success' o ID - &quot; + in_TransactionItem.Item(&quot;Id&quot;).ToString]">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ui:LogMessage>
+                        </Sequence>
+                      </FlowStep>
+                    </FlowDecision.False>
+                  </FlowDecision>
+                </FlowStep.Next>
+              </FlowStep>
+              <x:Reference>__ReferenceID0</x:Reference>
+              <x:Reference>__ReferenceID1</x:Reference>
+              <x:Reference>__ReferenceID2</x:Reference>
+              <FlowStep x:Name="__ReferenceID7">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <av:Point x:Key="ShapeLocation">30,203.5</av:Point>
+                    <av:Size x:Key="ShapeSize">200,53</av:Size>
+                    <av:PointCollection x:Key="ConnectorLocation">130,256.5 130,313.5</av:PointCollection>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Abrir lançamento" sap:VirtualizedContainerService.HintSize="200,53" sap2010:WorkflowViewState.IdRef="NApplicationCard_6" OpenMode="Never" ScopeGuid="eedab4f0-2d5b-42d5-93d8-cf637d6b6aa1" Version="V2">
+                  <uix:NApplicationCard.Body>
+                    <ActivityAction x:TypeArguments="x:Object">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="Fazer" sap:VirtualizedContainerService.HintSize="450,869" sap2010:WorkflowViewState.IdRef="Sequence_43">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="388,145" sap2010:WorkflowViewState.IdRef="LogMessage_17" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Abrir lançamento&quot;]" />
+                        <uix:NSetText DelayAfter="0.4" DelayBefore="0.4" DisplayName="Set Text '0'" sap:VirtualizedContainerService.HintSize="388,163" sap2010:WorkflowViewState.IdRef="NSetText_4" ScopeIdentifier="eedab4f0-2d5b-42d5-93d8-cf637d6b6aa1" Text="[Registro]" Timeout="10" Version="V3">
+                          <uix:NSetText.Target>
+                            <uix:TargetAnchorable CvElementArea="93, 52, 140, 47" CvTextArea="97, 60, 19, 26" CvTextArgument="0" CvType="InputBox" DesignTimeRectangle="93, 52, 140, 49" DesignTimeScaleFactor="1" FriendlyName="'0'" FullSelectorArgument="&lt;wnd cls='TIntegerEdit' /&gt;" FuzzySelectorArgument="&lt;wnd cls='TIntegerEdit' check:text='0' /&gt;" Guid="cce1b190-aab3-4811-9008-2b019b2a220a" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAJAAAAA1CAYAAACul2LlAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGvSURBVHhe7dq9bcJAHIZxxskMDITEBtkgrUdgipRMgZQCicaiQRRWKroLdkzA5+PsuxcXf+f5SW+TM6keyeZjUVWVYyx3BMSk/QW02WwYG7VaMKD1es1YdGVZxgMCYkYFtHj/mmTu4635/7CLgCAhIEgICBICgoSAICEgSF4Q0MEVp+ayrtPZLYPX30dA9kkBLbeX5jxmvz0EX1uPgOzLDmhMPDfPIiIg+/ICKs5u35zcXFxRJJy3IyD7MgLyn3nCcfQi2h171xCQfekBeWHEnnFWu/aiRj80ArIvOaChKDobiI2A7EsMyLt9Db5Vj19PQPYlBnR0n81fWoHnmu7856Vvt3o4JyD7Jg7Iv+UR0NwQECQEBAkBQUJAkEwcEO/C5i4xID4HQldiQP4tiU+i/7vkgPguDI/SA+o914z8Nj5wuyMg+zICus6Pw49o6LwdAdmXF9B1/CIRteyA6vGbaEgB/c5/JmoNvsUnoDl4QUD5IyD7CAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKCZFRAwDMEBAkBQRINqD5kbGjBgIAUvYAYyxkBMWGV+wFopA+XUGJzowAAAABJRU5ErkJggg==" InformativeScreenshot="cbfc5d523d24f820886e75fe32d5011a.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfBpro' title='Lançamentos de Produção/Transformação' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                          </uix:NSetText.Target>
+                        </uix:NSetText>
+                        <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" DelayAfter="0.4" DelayBefore="0.4" DisplayName="Keyboard Shortcuts" sap:VirtualizedContainerService.HintSize="388,180" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_24" Shortcuts="[d(hk)][k(enter)][u(hk)]" Version="V3" />
+                        <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="388,53" sap2010:WorkflowViewState.IdRef="CommentOut_2">
+                          <ui:CommentOut.Body>
+                            <Sequence DisplayName="Atividades Ignoradas" sap:VirtualizedContainerService.HintSize="450,330" sap2010:WorkflowViewState.IdRef="Sequence_51">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DelayAfter="0.4" DelayBefore="0.4" DisplayName="Type Into '0'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="388,219" sap2010:WorkflowViewState.IdRef="NTypeInto_13" ScopeIdentifier="eedab4f0-2d5b-42d5-93d8-cf637d6b6aa1" Text="[Registro]" Timeout="20" Version="V3">
+                                <uix:NTypeInto.Target>
+                                  <uix:TargetAnchorable CvElementArea="93, 52, 140, 47" CvTextArea="97, 60, 19, 26" CvTextArgument="0" CvType="InputBox" DesignTimeRectangle="93, 52, 140, 49" DesignTimeScaleFactor="1" FriendlyName="'0'" FullSelectorArgument="&lt;wnd cls='TIntegerEdit' /&gt;" FuzzySelectorArgument="&lt;wnd cls='TIntegerEdit' check:text='0' /&gt;" Guid="3e26e7be-4c39-4aa6-8b1d-9970cef0aaea" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAJAAAAA1CAYAAACul2LlAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGvSURBVHhe7dq9bcJAHIZxxskMDITEBtkgrUdgipRMgZQCicaiQRRWKroLdkzA5+PsuxcXf+f5SW+TM6keyeZjUVWVYyx3BMSk/QW02WwYG7VaMKD1es1YdGVZxgMCYkYFtHj/mmTu4635/7CLgCAhIEgICBICgoSAICEgSF4Q0MEVp+ayrtPZLYPX30dA9kkBLbeX5jxmvz0EX1uPgOzLDmhMPDfPIiIg+/ICKs5u35zcXFxRJJy3IyD7MgLyn3nCcfQi2h171xCQfekBeWHEnnFWu/aiRj80ArIvOaChKDobiI2A7EsMyLt9Db5Vj19PQPYlBnR0n81fWoHnmu7856Vvt3o4JyD7Jg7Iv+UR0NwQECQEBAkBQUJAkEwcEO/C5i4xID4HQldiQP4tiU+i/7vkgPguDI/SA+o914z8Nj5wuyMg+zICus6Pw49o6LwdAdmXF9B1/CIRteyA6vGbaEgB/c5/JmoNvsUnoDl4QUD5IyD7CAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKCZFRAwDMEBAkBQRINqD5kbGjBgIAUvYAYyxkBMWGV+wFopA+XUGJzowAAAABJRU5ErkJggg==" InformativeScreenshot="f4827105b16371aec8c0530b6b024c14.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfBpro' title='Lançamentos de Produção/Transformação' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                                </uix:NTypeInto.Target>
+                              </uix:NTypeInto>
+                            </Sequence>
+                          </ui:CommentOut.Body>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:CommentOut>
+                        <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="388,53" sap2010:WorkflowViewState.IdRef="CommentOut_3">
+                          <ui:CommentOut.Body>
+                            <Sequence DisplayName="Atividades Ignoradas" sap:VirtualizedContainerService.HintSize="450,269" sap2010:WorkflowViewState.IdRef="Sequence_52">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Edita [Enter]'" sap:VirtualizedContainerService.HintSize="388,158" sap2010:WorkflowViewState.IdRef="NClick_12" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="eedab4f0-2d5b-42d5-93d8-cf637d6b6aa1" Version="V3">
+                                <uix:NClick.Target>
+                                  <uix:TargetAnchorable CvElementArea="323, 31, 156, 26" CvTextArea="380, 37, 60, 14" CvTextArgument="Edita [Enter]" CvType="Button" DesignTimeRectangle="323, 31, 154, 25" DesignTimeScaleFactor="1" ElementType="Button" FriendlyName="'Edita [Enter]'" FullSelectorArgument="&lt;wnd cls='TBitBtn' title='Edita [Enter]' /&gt;" FuzzySelectorArgument="&lt;wnd cls='TBitBtn' title='Edita [Enter]' check:text='Edita [Enter]' /&gt;" Guid="aa85975c-ccaf-4ecd-9be4-e8f677466e80" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAJ4AAAAdCAYAAABbodUNAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIzSURBVHhe7ZzdUsIwEIX7tsBTwbPBTYdhgBeAyFqPrMdNoELaJO7OfGb/xfZMqzd25/M5OE5OTqdTOB6P4XA4hP1+H/q+Dy48JztJ4bm55bLr9Roul0tYLBa28Ha7neO8ne12G9brdVp4iB3nXcir1oXnTI4Lz5mF6oXXdd0PP4aeceanauGJoG5fvoX1GRvm4iuPJp54N2l9i8sy5F185dDE73hafDDxteBg4sd2MFafgFqqJ4XeD1/D/a+Sa+8rNPPHhVxYFh8MFx7E5q28BfeOmRV0/9hZYaqZnDTxqtXExAeTWmyPlbfg3jGzgu4fOytMNZOTKoUnFxGI0AaLi++e/7vwsAMgp2tWL3Ia7tU1DWq8KxY/6oFfAnUK70tAIjAxXGQLNsmZO2mOa1bMp4VV0znxNdync/CtHMexfClULjyx9HnvGyx2A1I3hmuI+dR1ja6hbvkM1xDzPMM9Vjw3TTzxtMgYqQ3nYOKbOyN5gWuI+WTfijln1UFs1zPzsdlSaPaJh7qc994hNndG8gLXEPPJvhVzzqqD2K7UvNVjxXPT7BOPDTk5zZ1qFqTqyOl6qleT6uUafI7ZB1bdiuemauEJEJ0+h7xtJdyAOT5DCT+3pk7h3S4iLiR8DQy+zsvJ+6YGn8eq5WDq7/cMVQovhlzcR1baDfivNCe8Z7BmnWlpSnhOPbjwnFl4KLzNZuM4b0dEFxXearVynGwsl0tbeI6TC3nV+r+wcCbnt/D68AGnNnjuI5oaswAAAABJRU5ErkJggg==" InformativeScreenshot="d4e30c9ad137a1a0ba2eec4b46d846e0.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfBpro' title='Lançamentos de Produção/Transformação' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                                </uix:NClick.Target>
+                              </uix:NClick>
+                            </Sequence>
+                          </ui:CommentOut.Body>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:CommentOut>
+                      </Sequence>
+                    </ActivityAction>
+                  </uix:NApplicationCard.Body>
+                  <uix:NApplicationCard.TargetApp>
+                    <uix:TargetApp Area="188, 176, 486, 236" FilePath="[in_PC]" IconBase64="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" InformativeScreenshot="4a7d5f70e3c4ae2f7a7aa4fe21339458.png" Selector="&lt;wnd app='sga.exe' cls='TfBpro' title='Lançamentos de Produção/Transformação' /&gt;" Title="Novo Lançamento de Produção" />
+                  </uix:NApplicationCard.TargetApp>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </uix:NApplicationCard>
+                <FlowStep.Next>
+                  <FlowStep x:Name="__ReferenceID4">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <av:Point x:Key="ShapeLocation">30,313.5</av:Point>
+                        <av:Size x:Key="ShapeSize">200,53</av:Size>
+                        <av:PointCollection x:Key="ConnectorLocation">230,340 330,340</av:PointCollection>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Trocar Status" sap:VirtualizedContainerService.HintSize="200,53" sap2010:WorkflowViewState.IdRef="NApplicationCard_7" OpenMode="Never" ScopeGuid="eedab4f0-2d5b-42d5-93d8-cf637d6b6aa1" Version="V2">
+                      <uix:NApplicationCard.Body>
+                        <ActivityAction x:TypeArguments="x:Object">
+                          <ActivityAction.Argument>
+                            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                          </ActivityAction.Argument>
+                          <Sequence DisplayName="Fazer" sap:VirtualizedContainerService.HintSize="450,940" sap2010:WorkflowViewState.IdRef="Sequence_44">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <Delay Duration="00:00:01" sap:VirtualizedContainerService.HintSize="388,91" sap2010:WorkflowViewState.IdRef="Delay_10" />
+                            <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" DelayAfter="0.4" DelayBefore="0.4" DelayBetweenShortcuts="0.5" DisplayName="Keyboard Shortcuts" sap:VirtualizedContainerService.HintSize="388,180" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_14" ScopeIdentifier="eedab4f0-2d5b-42d5-93d8-cf637d6b6aa1" Shortcuts="[d(hk)][k(up)][u(hk)]" Version="V3" />
+                            <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="0.4" DelayBefore="0.4" DisplayName="Click 'Grava [Alt]+[Enter]'" sap:VirtualizedContainerService.HintSize="388,158" sap2010:WorkflowViewState.IdRef="NClick_13" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="eedab4f0-2d5b-42d5-93d8-cf637d6b6aa1" Version="V3">
+                              <uix:NClick.Target>
+                                <uix:TargetAnchorable CvElementArea="896, 75, 120, 29" CvTextArea="922, 84, 89, 14" CvTextArgument="Grava [Alt]+[Enter]" CvType="Button" DesignTimeRectangle="896, 75, 120, 29" DesignTimeScaleFactor="1" ElementType="Button" FriendlyName="'Grava [Alt]+[Enter]'" Guid="61081c2b-6789-4094-8f3d-60f3e67997e8" InformativeScreenshot="83533a781c3bf84e41e161d46edfee31.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfBpro1' title='Novo Lançamento de Produção' /&gt;" SearchSteps="CV" TargetType="ComputerVisionBased" Version="V2" Visibility="Interactive" />
+                              </uix:NClick.Target>
+                            </uix:NClick>
+                            <Delay Duration="00:00:10" sap:VirtualizedContainerService.HintSize="388,91" sap2010:WorkflowViewState.IdRef="Delay_11" />
+                            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="388,145" sap2010:WorkflowViewState.IdRef="LogMessage_13" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Final 1º Etapa - Ajuste&quot;]">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </ui:LogMessage>
+                          </Sequence>
+                        </ActivityAction>
+                      </uix:NApplicationCard.Body>
+                      <uix:NApplicationCard.TargetApp>
+                        <uix:TargetApp Area="0, 0, 1023, 690" FilePath="[in_PC]" IconBase64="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" InformativeScreenshot="4b237c49f309ee30570efb39cca26529.png" Selector="&lt;wnd app='sga.exe' cls='TfBpro1' title='*' /&gt;" Title="Novo Lançamento de Produção" />
+                      </uix:NApplicationCard.TargetApp>
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </uix:NApplicationCard>
+                    <FlowStep.Next>
+                      <FlowStep x:Name="__ReferenceID5">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <av:Point x:Key="ShapeLocation">330,313.5</av:Point>
+                            <av:Size x:Key="ShapeSize">200,53</av:Size>
+                            <av:PointCollection x:Key="ConnectorLocation">530,340 620,340</av:PointCollection>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Abrir Novamente Lançamento" sap:VirtualizedContainerService.HintSize="200,53" sap2010:WorkflowViewState.IdRef="NApplicationCard_8" OpenMode="Never" ScopeGuid="eedab4f0-2d5b-42d5-93d8-cf637d6b6aa1" Version="V2">
+                          <uix:NApplicationCard.Body>
+                            <ActivityAction x:TypeArguments="x:Object">
+                              <ActivityAction.Argument>
+                                <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                              </ActivityAction.Argument>
+                              <Sequence DisplayName="Fazer" sap:VirtualizedContainerService.HintSize="450,273" sap2010:WorkflowViewState.IdRef="Sequence_45">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Edita [Enter]'" sap:VirtualizedContainerService.HintSize="388,158" sap2010:WorkflowViewState.IdRef="NClick_14" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="eedab4f0-2d5b-42d5-93d8-cf637d6b6aa1" Version="V3">
+                                  <uix:NClick.Target>
+                                    <uix:TargetAnchorable CvElementArea="323, 31, 156, 26" CvTextArea="380, 37, 60, 14" CvTextArgument="Edita [Enter]" CvType="Button" DesignTimeRectangle="323, 31, 154, 25" DesignTimeScaleFactor="1" ElementType="Button" FriendlyName="'Edita [Enter]'" FullSelectorArgument="&lt;wnd cls='TBitBtn' title='Edita [Enter]' /&gt;" FuzzySelectorArgument="&lt;wnd cls='TBitBtn' title='Edita [Enter]' check:text='Edita [Enter]' /&gt;" Guid="aa85975c-ccaf-4ecd-9be4-e8f677466e80" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAJ4AAAAdCAYAAABbodUNAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIzSURBVHhe7ZzdUsIwEIX7tsBTwbPBTYdhgBeAyFqPrMdNoELaJO7OfGb/xfZMqzd25/M5OE5OTqdTOB6P4XA4hP1+H/q+Dy48JztJ4bm55bLr9Roul0tYLBa28Ha7neO8ne12G9brdVp4iB3nXcir1oXnTI4Lz5mF6oXXdd0PP4aeceanauGJoG5fvoX1GRvm4iuPJp54N2l9i8sy5F185dDE73hafDDxteBg4sd2MFafgFqqJ4XeD1/D/a+Sa+8rNPPHhVxYFh8MFx7E5q28BfeOmRV0/9hZYaqZnDTxqtXExAeTWmyPlbfg3jGzgu4fOytMNZOTKoUnFxGI0AaLi++e/7vwsAMgp2tWL3Ia7tU1DWq8KxY/6oFfAnUK70tAIjAxXGQLNsmZO2mOa1bMp4VV0znxNdync/CtHMexfClULjyx9HnvGyx2A1I3hmuI+dR1ja6hbvkM1xDzPMM9Vjw3TTzxtMgYqQ3nYOKbOyN5gWuI+WTfijln1UFs1zPzsdlSaPaJh7qc994hNndG8gLXEPPJvhVzzqqD2K7UvNVjxXPT7BOPDTk5zZ1qFqTqyOl6qleT6uUafI7ZB1bdiuemauEJEJ0+h7xtJdyAOT5DCT+3pk7h3S4iLiR8DQy+zsvJ+6YGn8eq5WDq7/cMVQovhlzcR1baDfivNCe8Z7BmnWlpSnhOPbjwnFl4KLzNZuM4b0dEFxXearVynGwsl0tbeI6TC3nV+r+wcCbnt/D68AGnNnjuI5oaswAAAABJRU5ErkJggg==" InformativeScreenshot="d4e30c9ad137a1a0ba2eec4b46d846e0.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfBpro' title='Lançamentos de Produção/Transformação' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                                  </uix:NClick.Target>
+                                </uix:NClick>
+                              </Sequence>
+                            </ActivityAction>
+                          </uix:NApplicationCard.Body>
+                          <uix:NApplicationCard.TargetApp>
+                            <uix:TargetApp Area="188, 176, 486, 236" FilePath="[in_PC]" IconBase64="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" InformativeScreenshot="4a7d5f70e3c4ae2f7a7aa4fe21339458.png" Selector="&lt;wnd app='sga.exe' cls='TfBpro' title='Lançamentos de Produção/Transformação' /&gt;" Title="Novo Lançamento de Produção" />
+                          </uix:NApplicationCard.TargetApp>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </uix:NApplicationCard>
+                        <FlowStep.Next>
+                          <FlowStep x:Name="__ReferenceID6">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <av:Point x:Key="ShapeLocation">620,313.5</av:Point>
+                                <av:Size x:Key="ShapeSize">200,53</av:Size>
+                                <av:PointCollection x:Key="ConnectorLocation">720,366.5 720,460 510,460</av:PointCollection>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Fazer Ajjuste das quaantidades" sap:VirtualizedContainerService.HintSize="200,53" sap2010:WorkflowViewState.IdRef="NApplicationCard_3" OpenMode="Never" ScopeGuid="eedab4f0-2d5b-42d5-93d8-cf637d6b6aa1" Version="V2">
+                              <uix:NApplicationCard.Body>
+                                <ActivityAction x:TypeArguments="x:Object">
+                                  <ActivityAction.Argument>
+                                    <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                                  </ActivityAction.Argument>
+                                  <Sequence DisplayName="Fazer" sap:VirtualizedContainerService.HintSize="1016,1642" sap2010:WorkflowViewState.IdRef="Sequence_25">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <Delay Duration="00:00:01" sap:VirtualizedContainerService.HintSize="954,91" sap2010:WorkflowViewState.IdRef="Delay_6" />
+                                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DelayAfter="0.4" DelayBefore="0.4" DisplayName="Quantidade" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="954,219" sap2010:WorkflowViewState.IdRef="NTypeInto_10" ScopeIdentifier="eedab4f0-2d5b-42d5-93d8-cf637d6b6aa1" Text="[QuantAjustada]" Version="V3">
+                                      <uix:NTypeInto.Target>
+                                        <uix:TargetAnchorable CvElementArea="550, 42, 105, 23" CvTextArea="553, 46, 49, 12" CvTextArgument="0.00000" CvType="InputBox" DesignTimeRectangle="550, 42, 105, 22" DesignTimeScaleFactor="1" FriendlyName="'0.00000'" FullSelectorArgument="&lt;wnd cls='TDoubleEdit' idx='5' /&gt;" FuzzySelectorArgument="&lt;wnd cls='TDoubleEdit' check:text='0.00000' /&gt;" Guid="44529f0d-68a0-456a-9dfb-804a054aba89" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAG0AAAAaCAYAAAC939IvAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAD4SURBVGhD7ZbBDYMwDEU9lweKxDYZgSlYhiMLZAMXQ6CojSx6SWPyn/QlguVD/CICpZQE8RVIc5hT2jiOSMNRitKGYUAazLIstjTQHt1II6L85B9IcwikOQTSHPKTtMi0bZ4oyJTf3cHqq1XT9VO4LW2OLBznfTEFofA5qjJWX81al9IiX0/0JIFjfrax+mrWIE2HUfgslbD6atYgTYdxOd0WVl/NWqd3WpDjqlgXwpd7xMLqq1nrUto2gHXjunkifg8moz8AWjt/Ag6svoo1XT+F+9KcA2kOgTSHQBr4K5DmEEhziClNi0ibKUoD7fMlDfETSHOXJC/Svxt57COfpAAAAABJRU5ErkJggg==" InformativeScreenshot="82cc7c4339e28d25a59c621ccca299a8.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfBpro1' title='Lançamento de Produção *' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Visible" WaitForReadyArgument="Complete">
+                                          <uix:TargetAnchorable.Anchors>
+                                            <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                              <uix:Target CvTextArgument="Quant.[TN]:" CvType="Text" DesignTimeRectangle="489, 47, 57, 14" ElementType="Text" FriendlyName="'01/08/2023 Quant.[TN]'" ImageBase64="" SearchSteps="CV" TargetType="ComputerVisionBased" />
+                                            </scg:List>
+                                          </uix:TargetAnchorable.Anchors>
+                                        </uix:TargetAnchorable>
+                                      </uix:NTypeInto.Target>
+                                    </uix:NTypeInto>
+                                    <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="0.4" DelayBefore="0.4" DisplayName="Click 'client'" sap:VirtualizedContainerService.HintSize="954,158" sap2010:WorkflowViewState.IdRef="NClick_6" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="eedab4f0-2d5b-42d5-93d8-cf637d6b6aa1" Version="V3">
+                                      <uix:NClick.Target>
+                                        <uix:TargetAnchorable DesignTimeRectangle="17, 395, 905, 264" DesignTimeScaleFactor="1" FriendlyName="'client'" FullSelectorArgument="&lt;wnd cls='TTabSheet' title='[F1] Origem' /&gt;&lt;wnd cls='TDBGrid' /&gt;&lt;ctrl role='client' /&gt;" FuzzySelectorArgument="&lt;wnd cls='TTabSheet' title='[F1] Origem' /&gt;&lt;wnd cls='TDBGrid' /&gt;&lt;ctrl role='client' automationid='' /&gt;" Guid="7ab0d1bb-4336-41d5-8818-d289ecddcd36" ImageBase64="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" InformativeScreenshot="05f3b4795a5bbc49d73fba9b737ec013.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfBpro1' title='Lançamento de Produção *' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                                      </uix:NClick.Target>
+                                    </uix:NClick>
+                                    <uix:NCheckState DisplayName="Check App State 'Lançamento de Produção'" sap:VirtualizedContainerService.HintSize="954,623" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="eedab4f0-2d5b-42d5-93d8-cf637d6b6aa1" Timeout="5" Version="V3">
+                                      <uix:NCheckState.IfExists>
+                                        <Sequence DisplayName="Destino aparece" sap:VirtualizedContainerService.HintSize="450,404" sap2010:WorkflowViewState.IdRef="Sequence_27">
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click '&amp;Sim'" sap:VirtualizedContainerService.HintSize="388,158" sap2010:WorkflowViewState.IdRef="NClick_7" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="eedab4f0-2d5b-42d5-93d8-cf637d6b6aa1" Version="V3">
+                                            <uix:NClick.Target>
+                                              <uix:TargetAnchorable CvTextArgument="Sim" CvType="Text" DesignTimeRectangle="116, 74, 75, 25" DesignTimeScaleFactor="1" ElementType="Button" FriendlyName="'&amp;Sim'" FullSelectorArgument="&lt;wnd aaname=' Sim' cls='TBitBtn' title=' &amp;amp;Sim' /&gt;" FuzzySelectorArgument="&lt;wnd aaname=' Sim' cls='TBitBtn' title=' &amp;amp;Sim' check:text='&amp;amp;Sim' /&gt;" Guid="e1fb8f0e-7210-4f3e-bd2c-7dc3fdd3ff58" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAE8AAAAdCAYAAADrcjF6AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFPSURBVGhD7ZThccMgDEYZ1n+8RUbxbl7AGyQo6dfKquBQIAptZN87QEDOvHx2Oo7jGjxHyOvgW96yLEEjqry46te6rnV5+74HCtu2tclDLfjBLC+lFG1uCZM8vtGDlG+t/m7gYdrXlsSlywNtfgamTB4Xl9JFXfNOpk3eSZxRHh0KyDofj2Kq5OVjd4mrjUeC354meT3iiFf/sRpTJK9XHFF7NsxRC/iYr20Be9ySlx+zWO8VByBDCsGY10t9Cy7Jy8d5iMm3Wh8gTqLJKQmzngvrXZJ3EvQl8N7j9YHiCE1OSRjvW/BJXhZzEiXFEZ3y5LNpcrSa7LeA9X7fPCmQMyh1dCgg67yt9S24JA+oAgeJ8wQe3JIHTgJfkDiJtn4UrskDd4F/MHEAHszJw8ZPbwn31/Y/0SSPFgU6VXk0GdQpygva+CUvsBPynua43gAxw8LhaffjywAAAABJRU5ErkJggg==" InformativeScreenshot="3ad3354350312e65bc5cd0aa8bb9a5f7.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfMens' title='Lançamento de Produção' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                                            </uix:NClick.Target>
+                                          </uix:NClick>
+                                          <Delay Duration="00:00:01" sap:VirtualizedContainerService.HintSize="388,91" sap2010:WorkflowViewState.IdRef="Delay_8" />
+                                        </Sequence>
+                                      </uix:NCheckState.IfExists>
+                                      <uix:NCheckState.IfNotExists>
+                                        <Sequence DisplayName="Destino não aparece" sap:VirtualizedContainerService.HintSize="450,201" sap2010:WorkflowViewState.IdRef="Sequence_28">
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                          <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="388,86" sap2010:WorkflowViewState.IdRef="MessageBox_1" Text="[&quot;Verificar Erro&quot;]" />
+                                        </Sequence>
+                                      </uix:NCheckState.IfNotExists>
+                                      <uix:NCheckState.Target>
+                                        <uix:TargetAnchorable DesignTimeRectangle="3, 26, 444, 85" DesignTimeScaleFactor="1" FriendlyName="'Lançamento de Produção'" FullSelectorArgument="&lt;ctrl name='Lançamento de Produção' role='client' /&gt;" FuzzySelectorArgument="&lt;ctrl name='Lançamento de Produção' role='client' automationid='' check:text='Lançamento de Produção' /&gt;" Guid="2518663a-b1f1-478e-a5b4-f1bd77a34537" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAcAAAABZCAYAAACpO/RMAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAjySURBVHhe7d3NalzJGcZxXYXtu8oml+CNb2AIYchoJrvZZ7J1IIv4CrKZxQzMZiCQIfNhgjcG29gyxjYCIYSQak61Xe3qV299nqPuU1X/Y36oT9Vb1e3uOudxWcY6mg5z57PvzcnJiXn79q05PT01Z2dn5vz83FxcXJjLy0tzdXVlrq+vDQcHBwcHR+vHvb8+3nw9evr0KQHIwcHBwTHMcSMAnzx5Yuzj58+fm5cvX5pXr16Z169fmzdv3myC8d27d+b9+/cAADRtG4Dur0AJQADACNgBAgCGRAACAIZEAAIAhkQAAgCGxD+CAQAMiR0gAGBIBCAAYEgEIABgSAQgAGBI2wB89OgRAQgAGAY7QADAkAhAAMCQCEAAwJAIQADAkLYByP8EAwAYCTtAAMCQCEAAwJAIQADAkAjATtjv4Wq02hJLzbM0/zWVvr7b/P3MnVuOv83XuoRDvb4W3hdH68c6EICdCF1ocy7ANV+8a/19LT33mj8Da+2v7xDke8J7tF4EYCdiF1ntBbjmC3fOa7vN39fSc6/5M7DW/vr2LfR+8D6tEwHYidgFFrsonVC77I/1hfotv0bWaX1+jex3fdpjd+4Ltef2xch6bZysifHnkWSd1u76UjWyP1QjyXptnKzJERvj2vz+UF1pjezza2SfNkYK1eSMxf5tA9B+QARgu2IXmNYn22prYu1Oah7tvGTO0ONQW+o81e5o86TmrpnTP9fatPOcGv881ObT5kjNm5rTypkjp0aezx3jHmttpWrH4XaxA+xE6ALT2nNrcy/aWF3unH57zvOG6kvHxsTqQn05r6Vk3tS51j6nJmSp55Vq5031y/bamty2mNJ67A8B2Al7kWlCtTntoTqp5HlyanOeN1RfOjYmVhfqy3ktJfOmzrX2OTUhSz2vVDtvql+219bktoWU1GL/CMBOhC600AUcIuv8c9em0epkm2sP8Wv8MZpYvZvP8ftcv9amkXVOqM9v9+eR/DE+2aedh4TGhNr9saExTqjfb/fnkvwxvlCf367VpPplu30cotWXtmly63A4BGAnYheb7Ku9gEPjtPaSWqm0JlUv+1PnqXYrZ0xsfIgckzrXhGpSY2P9OXOm5tfUzpvzvDk1vtTzxNo0uXU4nG0A8hPh2xa72GRfqDZVVzvOlzNHbLxTUi/7U+epditnzBLzps619pwaTaz/tp63dt5Uv2yvrcltQ5vYAXYidlHmXMS1NbI9VONLzVs6R+hxqC11nmp3tHlSc9fM6Z9rbbnP4bfnzCtpz6O1xc41NXPkjMmpiZ2XtKFNBGAnUhdl6EJ2ZJ/r19okv1b2Of4csk7rk22SXyPr3byO3+fXyHNJq5Ny6mVNTGi81haaU2vT2v05QmMkWa+NkzU5YmNK2vw5cmpkX22bJrcOh0MAAugSAYQUAhBAlwhApGwD0C4WAhBADwg/5GAHCKB5NvB8Wg0gEYAAgCERgACAIfE9QADAkNgBAgCGRAACAIZEAAIAhsT3AAEAQ2IHCAAYEgEIABgSAQgAGBIBCAAY0jYA+YnwAICRsAPs0P3795FJe/+g48g7Hjx4oL5/WB8CsEP2xs4RP+xNigAsY49nz54h4uHDhwRgQwjADrkA1C5QfLpJEYBl3JrS+vABAdgWArBDfgBq/aMjAOuwptIIwLZsA5D/CaYfWgDaz5evH94LArCOXFO4iQBsCzvADskA9G/++3A0/dLaD829DwRgHX9NLWX6UFRabQsIwLYQgB3SdoD7YsPv6PgDrX8NCMA6S64pF3THAa0GIQHYFgKwQ4faAfrhd3R0rNYcEjvAefw1NYcNtp3AOz7eJfq0OdaKAGwL3wPs0CF2gDvhVxiAdu05st0/XwoBWGeJNTV9qMmAmxOC2prR1pVrW3qNEYBtYQfYoX3vAKfbyazwi50vyc1NANbx11St6UPYDbeJbYvWFgZgbE25x1rdEgjAthCAHdrnDnC6jVSHn3UbN6EUArDO3DU1fdifgk/s8mxfql72a7Rg2+caIwDbQgB2aF87wOlWMyv8rNhrc332q+Of+7U53BgCsI6/pmpMH8BOmBWFYEEA+l/lY3fu5LSXIADbwvcAO7TkDnC6HQTb54afE7rxuHO/PfS4BAFYZ+6amj6wG2GWCkFtTExqzUhavXaeiwBsCzvADi21A5wi6UO4Tb/U9gXCT/Jfq3ZzCj3O4eoJwDr+mqoxfQBqmMVCMDQmRFsfcp3Yc1+oxj/PRQC2hQDs0FI7wJ2Q+xiCm0d++4LhZ/k3Hu3mFHpcggCsM3dNTR9YMMxCIRgbo5Frwp7H1ow7D7WXIgDbQgB2aLEd4BRuO2Enw8+aGYCxG497rLXJxzlcPQFYx19TNaYP4FPIZYZgrF4j14Q9j60Zdx5qL0UAtoUA7NBSO0DrRgj6Ftr92ZuNI9v9r7HHJQjAOkusqelD24aa1i9DcCMz/CxtTcg2e+7T2v36EgRgW7YByE+E78dSO0BHDcGFwm+f3PtAANbx11St6UPYBpt9bMmanfCzCgLw0AjAtrAD7NCSO0BnJwRvYecnafVLIQDrLLWmtL/q9Pl9pbu/GG3M0gjAthCAHVp6B+hsQrDBnZ/j3gcCsI6/pubahKAIwh0f+7Wxa0YAtoUA7JC2A3Q3/9G/WgRgHbmmlrANQkGrbQEB2BYCsENaAOITArAOayqNAGwLAdghF4D2YoSOACxnDwIwzq0trQ/rQwB2yN7Y7UWIOAKwjD3kHyRwk11b2vuH9SEAO2Rv7MijvX/QyT9AIEx7/7A+BCAAYEgEIABgSAQgAGBIBCAAYEgEIABgSAQgAGBIBCAAYEgEIABgSAQgAGBIBCAAYEgEIABgSAQgAGBINwLwzp9+MHf+/KO5+/l/zN2//Nfc/eInc/f4f+bel7+Ye1/9OvltMwgAgNZtA/DFixfm5ORks9M7PT01Z2dn5vz83FxcXJjLy0tzdXVlrq+vNwM4OFo9tD8JlrA/E2+JeXqW+rFAn//9a/PP/39XZB+H9rxz2eOP/zreqD2++fnf5uhvf8jzTdo/Hn/7cWYOY4z5HV93fCKu5lkmAAAAAElFTkSuQmCC" InformativeScreenshot="3a011bb6625bb4abaa29282128220374.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfMens' title='Lançamento de Produção' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                                      </uix:NCheckState.Target>
+                                    </uix:NCheckState>
+                                    <Delay Duration="00:00:02" sap:VirtualizedContainerService.HintSize="954,91" sap2010:WorkflowViewState.IdRef="Delay_7" />
+                                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="954,145" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Final - Padrão&quot;]">
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                    </ui:LogMessage>
+                                  </Sequence>
+                                </ActivityAction>
+                              </uix:NApplicationCard.Body>
+                              <uix:NApplicationCard.TargetApp>
+                                <uix:TargetApp Area="0, 0, 1023, 690" FilePath="[in_PC]" IconBase64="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" InformativeScreenshot="4b237c49f309ee30570efb39cca26529.png" Selector="&lt;wnd app='sga.exe' cls='TfBpro1' title='*' /&gt;" Title="Novo Lançamento de Produção" />
+                              </uix:NApplicationCard.TargetApp>
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </uix:NApplicationCard>
+                            <FlowStep.Next>
+                              <x:Reference>__ReferenceID3</x:Reference>
+                            </FlowStep.Next>
+                          </FlowStep>
+                        </FlowStep.Next>
+                      </FlowStep>
+                    </FlowStep.Next>
+                  </FlowStep>
+                </FlowStep.Next>
+              </FlowStep>
+              <x:Reference>__ReferenceID4</x:Reference>
+              <x:Reference>__ReferenceID5</x:Reference>
+              <x:Reference>__ReferenceID6</x:Reference>
+            </Flowchart>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="0, 0, 1023, 690" FilePath="[In_Pc]" IconBase64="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" InformativeScreenshot="d2bc1eb7518ba34bf05329332e8bb093.png" Selector="&lt;wnd app='sga.exe' cls='TfMain' title='Delphi SGA - IRMAOS CIOCCARI E CIA LTDA - Matriz' /&gt;" Title="Lançamento de Produção 154265" />
+      </uix:NApplicationCard.TargetApp>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>

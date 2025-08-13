@@ -1,0 +1,48 @@
+{
+  "Workflows": [
+    {
+      "Path": null,
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": null,
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Argamassa-Pantano.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "StartDate&Sequence_1",
+        "EndDate&Sequence_1",
+        "Etapa&Sequence_1",
+        "SubLote&Sequence_1",
+        "Equipamento&Sequence_1",
+        "Ficha&Sequence_1",
+        "Encarregado&Sequence_1",
+        "Quantidade&Sequence_1",
+        "ValueBD&Sequence_1",
+        "Arquivo&Sequence_1",
+        "Referencia&Sequence_11",
+        "Linha&Sequence_11",
+        "ID&Sequence_11",
+        "cID&Sequence_11",
+        "cRef&Sequence_11",
+        "E1&Sequence_5",
+        "C3&Sequence_5",
+        "C4&Sequence_5",
+        "c1&Sequence_19",
+        "Salvar&Sequence_19",
+        "res&Sequence_18",
+        "Key&Sequence_31",
+        "Fct&Sequence_31",
+        "Pend&Sequence_25",
+        "Pendente&Sequence_25",
+        "Ref&Sequence_25",
+        "Refi&Sequence_25"
+      ],
+      "ArgumentsSectionElementsOrder": [],
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    }
+  ]
+}

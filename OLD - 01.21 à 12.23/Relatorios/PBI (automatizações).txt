@@ -1,0 +1,35 @@
+﻿Login:
+email > admin@cioccaribr.onmicrosoft.com
+senha > Cioccari@365
+
+
+
+Relatorios Automatizados e agendados;
+
+Onprimeses Atualiza as 8:30 Todos
+backup geral as 7:50.
+
+Almox -> 
+	Movimentação de estoque (Aditivo, Embalagens), as 04:20 e 04:40.
+
+Comercial -> 
+	Vendas Analitico, as 03:00.
+
+Expedição -> 
+	Gestão Pedido, as 05:10.
+
+Laboratorio -> 
+	Analise Argamassa, as (Apenas backup's automatizados e atualizações).
+		atualiza backup as 20:10
+
+Invicta -> 
+	Criado Bat para me ajuda a emitir. "manual"
+
+.bat - 
+
+"C:\Program Files\UiPath\Studio\UiRobot.exe" ( acionar robô para execução )
+
+execute --file 
+
+"C:\Users\erickperceval\Documents\UiPath\  *  \Main.xaml" ( local do arquivo a ser executado )
+

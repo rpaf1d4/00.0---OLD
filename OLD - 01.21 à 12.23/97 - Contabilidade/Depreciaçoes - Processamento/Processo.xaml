@@ -1,0 +1,447 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Processo" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="In_UserPathSGA" Type="InArgument(x:String)" />
+    <x:Property Name="In_DataInicial" Type="InArgument(x:String)" />
+    <x:Property Name="In_DataFinal" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1215,827</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>Processo_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>System.ComponentModel</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>Microsoft.Win32.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.ViewModels</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Processo" sap:VirtualizedContainerService.HintSize="897,748" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Flowchart DisplayName="Processo" sap:VirtualizedContainerService.HintSize="835,637" sap2010:WorkflowViewState.IdRef="Flowchart_1">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          <av:Point x:Key="ShapeLocation">10,12.5</av:Point>
+          <av:Size x:Key="ShapeSize">60,75</av:Size>
+          <av:PointCollection x:Key="ConnectorLocation">70,50 100.00000000000006,50 100.00000000000006,120 200,120</av:PointCollection>
+          <x:Double x:Key="Width">801.3147327280412</x:Double>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <Flowchart.StartNode>
+        <x:Reference>__ReferenceID4</x:Reference>
+      </Flowchart.StartNode>
+      <FlowStep x:Name="__ReferenceID4">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <av:Point x:Key="ShapeLocation">200,78.5</av:Point>
+            <av:Size x:Key="ShapeSize">201,81</av:Size>
+            <av:PointCollection x:Key="ConnectorLocation">401,119 530.5,119 530.5,148.5</av:PointCollection>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <Sequence DisplayName="Aba - Comissão" sap:VirtualizedContainerService.HintSize="201,81" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Application: Delphi SGA - IRMAOS CIOCCARI E CIA LTDA - Matriz" sap:VirtualizedContainerService.HintSize="484,760" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" OpenMode="Never" ScopeGuid="886d1d7d-f7a0-4bad-8eb5-f0926c04e2b5" Version="V2">
+            <uix:NApplicationCard.Body>
+              <ActivityAction x:TypeArguments="x:Object">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Fazer" sap:VirtualizedContainerService.HintSize="450,469" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <uix:NClick ActivateBefore="True" ClickType="Single" CursorMotionType="Smooth" DelayAfter="0.2" DelayBefore="0.4" DisplayName="Click 'Contabilidade'" sap:VirtualizedContainerService.HintSize="388,157" sap2010:WorkflowViewState.IdRef="NClick_11" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="886d1d7d-f7a0-4bad-8eb5-f0926c04e2b5" Version="V3">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable CvTextArgument="Contabilidade" CvType="Text" DesignTimeRectangle="718, 31, 88, 19" DesignTimeScaleFactor="1" FriendlyName="'Contabilidade'" FullSelectorArgument="&lt;ctrl automationid='MenuBar' name='Aplicativo' role='menu bar' /&gt;&lt;ctrl name='Contabilidade' role='menu item' /&gt;" FuzzySelectorArgument="&lt;ctrl automationid='MenuBar' name='Aplicativo' role='menu bar' /&gt;&lt;ctrl name='Contabilidade' role='menu item' automationid='' check:text='Contabilidade' /&gt;" Guid="aad16b23-f68b-42ad-9cef-2c280722cf76" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAFwAAAAXCAYAAACGcCj3AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAG2SURBVGhD7ZbbkYUgDIZt2DpogzYowy58dGwgS7hIgoC462Rf8s0wAwSS8BM5ZwFFFBVcGBVcGBVcGBVcGBVcGBVcmJeC7+DMCuuamnF+RoIN7GrAtYLtDsxlI+vYfM3AX5ff7LkzL3g4wAp2S2PEzzk6fs3sIf5rHUVU8FjZTOxPUMHbhOq2PuSA9AXk56ZcTkrU2ctmQtY4X9avacNm73OXj63EiD6ILQx7fQ/JzzjHbO2YnsEeft4HbQjzgg/f6yjelWtIhh6cHGRD4XOClSiMWjzvI+dw8z/TL/ntzvgcso0yu4euw6ElBTDmmwpv2LFqYrJVcmxc2zzhQnLl9Ne1/Xf6t4Kp/LVijvaE8+b1qeWbeeCbN/wrwZkfjNlZx/Lp+SP9R/EaMaf3vGNScE+qAia6Dxz/pWAyxMYSoiIgdFzZMEb32SDvdtf/qF/yY8/DQ8zmnmSbfUYo84IjISHyGdEKYLacGEIPjvDx9YMVThYrN/q2YKsKtxYPHe3l4qm/Xh+H5dngP4C9mJ7uHk+tRUloyDvBlT+jggujggujgguznOcJ2uTachwHaJNr+qSIAvADUap6aSpozGYAAAAASUVORK5CYII=" InformativeScreenshot="d4bf72462f1ba923aec98f5070ac39fe.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfMain' title='Delphi SGA - IRMAOS CIOCCARI E CIA LTDA - *' /&gt;" SearchSteps="Selector, FuzzySelector, Image, CV" Version="V2" Visibility="Interactive" />
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                  <uix:NClick ActivateBefore="True" ClickType="Single" CursorMotionType="Smooth" DelayAfter="0.4" DelayBefore="0.2" DisplayName="Click 'C. Depreciação'" sap:VirtualizedContainerService.HintSize="388,157" sap2010:WorkflowViewState.IdRef="NClick_12" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="886d1d7d-f7a0-4bad-8eb5-f0926c04e2b5" Version="V3">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable DesignTimeRectangle="3, 47, 276, 22" DesignTimeScaleFactor="1" FriendlyName="'C. Depreciação'" FullSelectorArgument="&lt;ctrl name='Contabilidade' role='popup menu' /&gt;&lt;ctrl automationid='345' /&gt;" FuzzySelectorArgument="&lt;ctrl name='Contabilidade' role='popup menu' /&gt;&lt;ctrl automationid='345' role='menu item' check:text='C. Depreciação do Ativo Imobilizado' /&gt;" Guid="a52f5859-8981-4591-b84a-ea6dca916b0b" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAARgAAAAaCAYAAABsMUMzAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAOxSURBVHhe7ZlrtqsgDIUdlfNxNg7GuTiVrk7AS3hIEoOlWnqsd//41hFJQiSw0Z7u+XwuxOPx+CppXADAfYHAAACaAYEBADQDAgMAaAYEBgDQDAgMAKAZEBgAQDMgMACAZlxQYOZl7Lul6yL9uMymXWJahmQb6cfZsPsi87j0Xb+Ms9FXg/fvlmFy19N4PI6H5ud4LtPg5nSYzL6Vs88roHyHZTL7jrIzByJ3ZvexZzo3/7/OtQSGbyx2b+TtDbqA1K7YFBdmHke/wfzmPr3ZTixwqkc/LEOv/VtuGor9RYERtHiulnN1fS4kMOHNRYhLFUYBvVB9epH+KscX+Dz2/m0w/c19LTcNxYbA3IXrCMxhUbAKqMQqvhmFT6g0RvRznyCpL2+i0DcMfbY3YxDyky6MKXMKbyIR8WZl+e7Yixx2xJjZ9e5tSMxPbQyfW/Qjn/VTlZ4t+4f80vMah8Q05M/cqrEpVrlG5EOCl2II4SvG38bRtQ7zY1/z8TyxJjV1Oj7/9+BaAvPy9xYLvigSfKGrfrfgw+Ki+67IYvHzxVVahDxGGEcscsvevF/y5XD7kNO6IEW+HGkXNse7MWLfWg8mNr7N81JtEhS22WgT5jrU5s8FhtWIYrv2Ome+LW3t+CrOpu/VdYLu8cOF35djnZ7/m3DjN5h4z8fNJ4ZHnLrZT24G1leKUcxZ+ceNEeB5FZ630j7nyyA7IdQsl9oYDv1Z5DfKKhx67nibrtMY7lps6pqxlX9xHNXeja/9Sn2la+0TKdXpA/N/F+7/G4xRVNuPj6/6SjFqYgsbLXyvYu7bm4uT7E4vcPJJG4eTfPXcyXYSJyFSb41dN45o78bXfqVal64dJCabz6A0nqoTBGblQgLjiCeCmHBXlPBfJL1IEvo+tXmM0N5+iqj7ovh2zG2MsFDt2NGfnkmc4iluwbdoH3JYn8tYrAFp9/oV3YjBc1gpbUqjTXH9f5947Hfy36tDqb0XP/S9rvXetcq1sk6H5v9GXEtgCD/p7NRcFzovOCcULZ+yho2OyT6Rwg+54f5aeGssM0ayzfdDDO4fNqbv3/zL1/LdsRc5GM+ZiEJN7P/IaMegU3UrmvIziWx8DDaXOVZ8Bn7iE1X5U6wjAuMoxg92r2ttX6/PmvBrcqdOJ+f/TlxPYL6GWpx/RVxw1oYG4NeBwFziBHG56NMegBsAgfljgUmv3/mVHYD78B8LDACgNRAYAEAzIDAAgGZAYAAAzYDAAACaAYEBADTiufwDPhv4Hh4aCXAAAAAASUVORK5CYII=" InformativeScreenshot="64fa12c21f09b61e1f3d9bdec6969ed8.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='#32768' idx='*' /&gt;" SearchSteps="Selector, FuzzySelector, Image" Version="V2" Visibility="Interactive" />
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                </Sequence>
+              </ActivityAction>
+            </uix:NApplicationCard.Body>
+            <uix:NApplicationCard.TargetApp>
+              <uix:TargetApp Area="-8, -8, 1936, 1056" FilePath="[In_UserPathSGA]" IconBase64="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" InformativeScreenshot="22db9618e1562bbc8e9ea87ebe12901c.png" Selector="&lt;wnd app='sga.exe' cls='TfMain' title='Delphi SGA - *' /&gt;" Title="Delphi SGA - IRMAOS CIOCCARI E CIA LTDA - Matriz" />
+            </uix:NApplicationCard.TargetApp>
+          </uix:NApplicationCard>
+        </Sequence>
+        <FlowStep.Next>
+          <FlowStep x:Name="__ReferenceID0">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <av:Point x:Key="ShapeLocation">430,148.5</av:Point>
+                <av:Size x:Key="ShapeSize">201,81</av:Size>
+                <av:PointCollection x:Key="ConnectorLocation">530.5,229.5 530.5,249 401,249</av:PointCollection>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Sequence DisplayName="Processar Comissão" sap:VirtualizedContainerService.HintSize="652,1968" sap2010:WorkflowViewState.IdRef="Sequence_5">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Application: Depreciação do Ativo Imobilizado" sap:VirtualizedContainerService.HintSize="590,1857" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" OpenMode="Never" ScopeGuid="cc0aea99-cb01-4dcb-90db-cf6fb6e63df8" Version="V2">
+                <uix:NApplicationCard.Body>
+                  <ActivityAction x:TypeArguments="x:Object">
+                    <ActivityAction.Argument>
+                      <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                    </ActivityAction.Argument>
+                    <Sequence DisplayName="Fazer" sap:VirtualizedContainerService.HintSize="556,1566" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <uix:NSetText DelayAfter="0.2" DelayBefore="0.4" DisplayName="Set Text 'DEZEMBRO'" sap:VirtualizedContainerService.HintSize="494,162" sap2010:WorkflowViewState.IdRef="NSetText_1" ScopeIdentifier="cc0aea99-cb01-4dcb-90db-cf6fb6e63df8" Text="[In_DataInicial]" Version="V3">
+                        <uix:NSetText.Target>
+                          <uix:TargetAnchorable CvElementArea="136, 49, 91, 20" CvTextArea="139, 52, 63, 13" CvTextArgument="DEZEMBRO" CvType="InputBox" DesignTimeRectangle="136, 49, 92, 21" DesignTimeScaleFactor="1" ElementType="DropDown" FriendlyName="'DEZEMBRO'" FullSelectorArgument="&lt;wnd cls='TGroupBox' title='Informações' /&gt;&lt;wnd cls='TComboBox' /&gt;" FuzzySelectorArgument="&lt;wnd cls='TGroupBox' title='Informações' /&gt;&lt;wnd cls='TComboBox' /&gt;" Guid="8e6b667d-6403-48bc-982e-f3c65d1d6cc9" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAGAAAAAZCAYAAADOtSsxAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGXSURBVGhD7ZWBbcMwDAQ1TlfzBt2ga3irDuAFvIFrpmHwfpOU7MRRgfKBg6gngwhkiJR5npekHzmAzjwGMI5j8iZE5gCGYUguZpqmeAApX9K8Z2gfwNfHUkrJE06RNu+MtL9NA5AvLZ/fiSJDWMXNO8KhAdwmbz3kn8IboD07wqkNYO0eZsjzVdHnNKcxgj6L61iYt2o4v6PXBojwIbV7Da3X08LLoY9xLccexpGHdN2A3WPAw7gG1mLMqCIPY75jbHkYR96Gv7IB7GEcwXV8R1SRhzHfMbY8jCMPiTbg9mN1wLrLNgCFdVhjeSjORafGKPWtnIjzePe8DWs/RN4GYNMVrumyAV7e8wXNeSfHtRx7GEce0vIfEDVfuGwDMIe8ItcS13LsYRx5G9Z+iKIBCF7zhZdsQO1e85Uoj7mWuJZjD+PIQ1o2oMbpDUDtHmbI81XR5zSnMYI+y6vzPBbmTBo3IOLUBiS/dNuA5E6XDZAvzfNxiqR50qeztA8gZUr68yzhACSZXI85gNR7tRtA0occQFfm5Qd5Qhs2WSOYmwAAAABJRU5ErkJggg==" InformativeScreenshot="f359565e4674a8acaf22c8e437433770.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfDep' title='Depreciação do Ativo Imobilizado' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                        </uix:NSetText.Target>
+                      </uix:NSetText>
+                      <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" DelayAfter="0.5" DelayBefore="0.5" DisplayName="Keyboard Shortcuts" sap:VirtualizedContainerService.HintSize="494,179" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_1" Shortcuts="[d(hk)][d(alt)][k(enter)][u(alt)][u(hk)]" Version="V3" />
+                      <uix:NCheckState DisplayName="Check App State 'Depreciação do'" EnableIfNotExists="False" sap:VirtualizedContainerService.HintSize="494,636" sap2010:WorkflowViewState.IdRef="NCheckState_3" ScopeIdentifier="cc0aea99-cb01-4dcb-90db-cf6fb6e63df8" Timeout="3" Version="V3">
+                        <uix:NCheckState.IfExists>
+                          <Sequence DisplayName="Destino aparece" sap:VirtualizedContainerService.HintSize="450,419" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="388,85" sap2010:WorkflowViewState.IdRef="MessageBox_5" Text="[&quot;CANCELAR DEPRECIAÇÃO ANTERIOR&quot;]" />
+                            <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" DelayAfter="0.5" DelayBefore="0.5" DisplayName="Keyboard Shortcuts" sap:VirtualizedContainerService.HintSize="388,179" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_2" Shortcuts="[d(hk)][d(alt)][k(enter)][u(alt)][u(hk)]" Version="V3" />
+                          </Sequence>
+                        </uix:NCheckState.IfExists>
+                        <uix:NCheckState.IfNotExists>
+                          <Sequence DisplayName="Destino não aparece" sap:VirtualizedContainerService.HintSize="450,105" sap2010:WorkflowViewState.IdRef="Sequence_17">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </Sequence>
+                        </uix:NCheckState.IfNotExists>
+                        <uix:NCheckState.Target>
+                          <uix:TargetAnchorable DesignTimeRectangle="3, 26, 810, 85" DesignTimeScaleFactor="1" FriendlyName="'Depreciação do'" FullSelectorArgument="&lt;ctrl name='Depreciação do Ativo Imobilizado' role='client' /&gt;" FuzzySelectorArgument="&lt;ctrl name='Depreciação do Ativo Imobilizado' role='client' automationid='' check:text='Depreciação do Ativo Imobilizado' /&gt;" Guid="dcad0d3d-287d-4f8e-b33e-a16a2d5e30bf" ImageBase64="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" InformativeScreenshot="826c5bcea9b63c3f24c5dd04cfb50f23.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfMens' title='Depreciação do Ativo Imobilizado' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                        </uix:NCheckState.Target>
+                      </uix:NCheckState>
+                      <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="0.4" DelayBefore="0.5" DisplayName="Click '&amp;Sim'" sap:VirtualizedContainerService.HintSize="494,157" sap2010:WorkflowViewState.IdRef="NClick_4" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="cc0aea99-cb01-4dcb-90db-cf6fb6e63df8" Version="V3">
+                        <uix:NClick.Target>
+                          <uix:TargetAnchorable CvElementArea="172, 73, 76, 27" CvTextArea="214, 80, 19, 12" CvTextArgument="Sim" CvType="Button" DesignTimeRectangle="173, 74, 75, 25" DesignTimeScaleFactor="1" ElementType="Button" FriendlyName="'&amp;Sim'" FullSelectorArgument="&lt;wnd aaname=' Sim' cls='TBitBtn' title=' &amp;amp;Sim' /&gt;" FuzzySelectorArgument="&lt;wnd aaname=' Sim' cls='TBitBtn' title=' &amp;amp;Sim' check:text='&amp;amp;Sim' /&gt;" Guid="fedec6b9-3801-4df8-bf8e-c028ac0649ed" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAE8AAAAdCAYAAADrcjF6AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFPSURBVGhD7ZThccMgDEYZ1n+8RUbxbl7AGyQo6dfKquBQIAptZN87QEDOvHx2Oo7jGjxHyOvgW96yLEEjqry46te6rnV5+74HCtu2tclDLfjBLC+lFG1uCZM8vtGDlG+t/m7gYdrXlsSlywNtfgamTB4Xl9JFXfNOpk3eSZxRHh0KyDofj2Kq5OVjd4mrjUeC354meT3iiFf/sRpTJK9XHFF7NsxRC/iYr20Be9ySlx+zWO8VByBDCsGY10t9Cy7Jy8d5iMm3Wh8gTqLJKQmzngvrXZJ3EvQl8N7j9YHiCE1OSRjvW/BJXhZzEiXFEZ3y5LNpcrSa7LeA9X7fPCmQMyh1dCgg67yt9S24JA+oAgeJ8wQe3JIHTgJfkDiJtn4UrskDd4F/MHEAHszJw8ZPbwn31/Y/0SSPFgU6VXk0GdQpygva+CUvsBPynua43gAxw8LhaffjywAAAABJRU5ErkJggg==" InformativeScreenshot="fbc48c52ab15b25d72f4c52bc3d8df0d.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfMens' title='Depreciação do Ativo Imobilizado' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                        </uix:NClick.Target>
+                      </uix:NClick>
+                      <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="0.4" DelayBefore="0.5" DisplayName="Click '&amp;Sim'" sap:VirtualizedContainerService.HintSize="494,157" sap2010:WorkflowViewState.IdRef="NClick_13" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="cc0aea99-cb01-4dcb-90db-cf6fb6e63df8" Version="V3">
+                        <uix:NClick.Target>
+                          <uix:TargetAnchorable CvElementArea="115, 73, 77, 27" CvTextArea="156, 80, 20, 12" CvTextArgument="Sim" CvType="Button" DesignTimeRectangle="116, 74, 75, 25" DesignTimeScaleFactor="1" ElementType="Button" FriendlyName="'&amp;Sim'" FullSelectorArgument="&lt;wnd aaname=' Sim' cls='TBitBtn' title=' &amp;amp;Sim' /&gt;" FuzzySelectorArgument="&lt;wnd aaname=' Sim' cls='TBitBtn' title=' &amp;amp;Sim' check:text='&amp;amp;Sim' /&gt;" Guid="dae22318-0fcf-4832-a2cb-7b1d14de49c9" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAE8AAAAdCAYAAADrcjF6AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFPSURBVGhD7ZThccMgDEYZ1n+8RUbxbl7AGyQo6dfKquBQIAptZN87QEDOvHx2Oo7jGjxHyOvgW96yLEEjqry46te6rnV5+74HCtu2tclDLfjBLC+lFG1uCZM8vtGDlG+t/m7gYdrXlsSlywNtfgamTB4Xl9JFXfNOpk3eSZxRHh0KyDofj2Kq5OVjd4mrjUeC354meT3iiFf/sRpTJK9XHFF7NsxRC/iYr20Be9ySlx+zWO8VByBDCsGY10t9Cy7Jy8d5iMm3Wh8gTqLJKQmzngvrXZJ3EvQl8N7j9YHiCE1OSRjvW/BJXhZzEiXFEZ3y5LNpcrSa7LeA9X7fPCmQMyh1dCgg67yt9S24JA+oAgeJ8wQe3JIHTgJfkDiJtn4UrskDd4F/MHEAHszJw8ZPbwn31/Y/0SSPFgU6VXk0GdQpygva+CUvsBPynua43gAxw8LhaffjywAAAABJRU5ErkJggg==" InformativeScreenshot="fac4f8829fbe13e5c9bd73990a44a981.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfMens' title='ATENÇÃO !' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                        </uix:NClick.Target>
+                      </uix:NClick>
+                    </Sequence>
+                  </ActivityAction>
+                </uix:NApplicationCard.Body>
+                <uix:NApplicationCard.TargetApp>
+                  <uix:TargetApp Area="253, 262, 391, 118" FilePath="[In_UserPathSGA]" IconBase64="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" InformativeScreenshot="14713de3fb6f59bc115e3e0e875963b3.png" Selector="&lt;wnd app='sga.exe' cls='TfDep' title='Depreciação do Ativo Imobilizado' /&gt;" Title="Comissões de Vendas" />
+                </uix:NApplicationCard.TargetApp>
+              </uix:NApplicationCard>
+            </Sequence>
+            <FlowStep.Next>
+              <FlowStep x:Name="__ReferenceID1">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <av:Point x:Key="ShapeLocation">200,208.5</av:Point>
+                    <av:Size x:Key="ShapeSize">201,81</av:Size>
+                    <av:PointCollection x:Key="ConnectorLocation">300.5,289.5 300.5,338.5</av:PointCollection>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Sequence DisplayName="Delay" sap:VirtualizedContainerService.HintSize="201,81" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Application: Delphi SGA - IRMAOS CIOCCARI E CIA LTDA - Matriz" sap:VirtualizedContainerService.HintSize="1050,1320" sap2010:WorkflowViewState.IdRef="NApplicationCard_3" OpenMode="Never" ScopeGuid="de023508-2f01-4fb4-a42b-0abc2d8d2a55" Version="V2">
+                    <uix:NApplicationCard.Body>
+                      <ActivityAction x:TypeArguments="x:Object">
+                        <ActivityAction.Argument>
+                          <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                        </ActivityAction.Argument>
+                        <Sequence DisplayName="Fazer" sap:VirtualizedContainerService.HintSize="1016,1029" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <uix:NCheckState DisplayName="Check App State 'Processando depreciação'" sap:VirtualizedContainerService.HintSize="954,457" sap2010:WorkflowViewState.IdRef="NCheckState_1" Mode="WaitDisappear" ScopeIdentifier="de023508-2f01-4fb4-a42b-0abc2d8d2a55" Timeout="18000" Version="V3">
+                            <uix:NCheckState.IfExists>
+                              <Sequence DisplayName="Destino desaparece" sap:VirtualizedContainerService.HintSize="450,105" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </Sequence>
+                            </uix:NCheckState.IfExists>
+                            <uix:NCheckState.IfNotExists>
+                              <Sequence DisplayName="Destino não desaparece" sap:VirtualizedContainerService.HintSize="450,200" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="388,85" sap2010:WorkflowViewState.IdRef="MessageBox_1" Text="[&quot;Chama o Erick&quot;]" />
+                              </Sequence>
+                            </uix:NCheckState.IfNotExists>
+                            <uix:NCheckState.Target>
+                              <uix:TargetAnchorable DesignTimeRectangle="3, 26, 372, 139" DesignTimeScaleFactor="1" FriendlyName="'Processando depreciação'" FullSelectorArgument="&lt;ctrl name='Processando depreciação ...' role='client' /&gt;" FuzzySelectorArgument="&lt;ctrl name='Processando depreciação ...' role='client' automationid='' check:text='Processando depreciação ...' /&gt;" Guid="fbdfb6e3-56a1-46cc-9885-ded66db41fd5" ImageBase64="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" InformativeScreenshot="10c4faeeab92dde156ca5627c82e01f3.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfProg' title='Processando depreciação ...' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                            </uix:NCheckState.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NCheckState>
+                          <uix:NCheckState DisplayName="Check App State 'Processando ...'" sap:VirtualizedContainerService.HintSize="954,417" sap2010:WorkflowViewState.IdRef="NCheckState_2" Mode="WaitDisappear" ScopeIdentifier="de023508-2f01-4fb4-a42b-0abc2d8d2a55" Timeout="18000" Version="V3">
+                            <uix:NCheckState.IfExists>
+                              <Sequence DisplayName="Destino desaparece" sap:VirtualizedContainerService.HintSize="450,200" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="388,85" sap2010:WorkflowViewState.IdRef="MessageBox_3" Text="[&quot;CONCLUIDO&quot;]" />
+                              </Sequence>
+                            </uix:NCheckState.IfExists>
+                            <uix:NCheckState.IfNotExists>
+                              <Sequence DisplayName="Destino não desaparece" sap:VirtualizedContainerService.HintSize="450,200" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="388,85" sap2010:WorkflowViewState.IdRef="MessageBox_4" Text="[&quot;Chama o Erick&quot;]" />
+                              </Sequence>
+                            </uix:NCheckState.IfNotExists>
+                            <uix:NCheckState.Target>
+                              <uix:TargetAnchorable DesignTimeRectangle="3, 26, 372, 139" DesignTimeScaleFactor="1" FriendlyName="'Processando ...'" FullSelectorArgument="&lt;ctrl name='Processando ...' role='client' /&gt;" FuzzySelectorArgument="&lt;ctrl name='Processando ...' role='client' automationid='' check:text='Processando ...' /&gt;" Guid="ca0b4860-d864-4e06-8310-75cd73a2a31d" ImageBase64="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" InformativeScreenshot="14e573635ab3c68a4737607c227c2846.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfProg' title='Processando ...' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                            </uix:NCheckState.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NCheckState>
+                        </Sequence>
+                      </ActivityAction>
+                    </uix:NApplicationCard.Body>
+                    <uix:NApplicationCard.TargetApp>
+                      <uix:TargetApp Area="-8, -8, 1936, 1056" FilePath="[In_UserPathSGA]" IconBase64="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" InformativeScreenshot="1c50dce774ff1a3f614d82e99397f451.png" Selector="&lt;wnd app='sga.exe' cls='TfMain' title='Delphi SGA - *' /&gt;" Title="Delphi SGA - IRMAOS CIOCCARI E CIA LTDA - Matriz" />
+                    </uix:NApplicationCard.TargetApp>
+                  </uix:NApplicationCard>
+                </Sequence>
+                <FlowStep.Next>
+                  <FlowStep x:Name="__ReferenceID2">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <av:Point x:Key="ShapeLocation">200,338.5</av:Point>
+                        <av:Size x:Key="ShapeSize">201,81</av:Size>
+                        <av:PointCollection x:Key="ConnectorLocation">401,379 430,379</av:PointCollection>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <Sequence DisplayName="Fechar" sap:VirtualizedContainerService.HintSize="201,81" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Application: Delphi SGA - IRMAOS CIOCCARI E CIA LTDA - Matriz" sap:VirtualizedContainerService.HintSize="484,563" sap2010:WorkflowViewState.IdRef="NApplicationCard_4" OpenMode="Never" ScopeGuid="de023508-2f01-4fb4-a42b-0abc2d8d2a55" Version="V2">
+                        <uix:NApplicationCard.Body>
+                          <ActivityAction x:TypeArguments="x:Object">
+                            <ActivityAction.Argument>
+                              <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                            </ActivityAction.Argument>
+                            <Sequence DisplayName="Fazer" sap:VirtualizedContainerService.HintSize="450,272" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="0.4" DisplayName="Click 'Retorna'" sap:VirtualizedContainerService.HintSize="388,157" sap2010:WorkflowViewState.IdRef="NClick_6" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="de023508-2f01-4fb4-a42b-0abc2d8d2a55" Timeout="20" Version="V3">
+                                <uix:NClick.Target>
+                                  <uix:TargetAnchorable CvElementArea="296, 82, 87, 26" CvTextArea="303, 87, 60, 17" CvTextArgument="X Retorna" CvType="Button" DesignTimeRectangle="296, 83, 86, 25" DesignTimeScaleFactor="1" ElementType="Button" FriendlyName="'Retorna'" FullSelectorArgument="&lt;wnd cls='TBitBtn' title='Retorna     ' /&gt;" FuzzySelectorArgument="&lt;wnd cls='TBitBtn' title='Retorna     ' check:text='Retorna' /&gt;" Guid="9e026927-4f69-496e-8718-289f18e9abc7" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAFoAAAAdCAYAAAAq9XvWAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGCSURBVGhD7ZpBjoMwDEW5LXALbgJngw1CCLgAZOKqGbnBCSGYaKYY6YnY/lTwWqUbsmVZFABH0zQCA3Vdv8jzXA3DoPq+V7+iy7IUGCmKghYtB9+xbZta19Utuus6gYG2bd1bhxFtaiGeeZ5FdApEdCJEdCKSiVZZpioNnKn5t8Mm2oj0zQxU5tthEf0hsqrcM2Juk+mMDZX7b/CLBt4yXX0flNgQ2X/9C2HfOrBUu6ausxHRAexkGwIlAyGioTbYvdAMPuMM7tn9K7CKBvTdXRZtY8+pGvdDM75rjvpnYRe9kwww/qJhbUNlzBrXIRmzxuBcLGm2DoBpj3Y9uC9j6rMZqo7lvj9DigDZ1IPhnkvEHRmqjoVFtL4bUuqu9+5Tn2GgHox6eIPd92Vca2qGwblYLovWd+KU6Zs9DX7RlsiP+UMlA7yiHSJfmQdLBlj2aJD4dJFHsIgWjhHRiTgUTb0MIpwHJDtFUy+BCPE4X6AR+ICtY5omNY6jiL6Tvehe/QCgfeWEXXwe/gAAAABJRU5ErkJggg==" InformativeScreenshot="1db558074b10bf9ac5cd6933395f92a1.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfDep' title='Depreciação do Ativo Imobilizado' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                                </uix:NClick.Target>
+                              </uix:NClick>
+                            </Sequence>
+                          </ActivityAction>
+                        </uix:NApplicationCard.Body>
+                        <uix:NApplicationCard.TargetApp>
+                          <uix:TargetApp Area="-8, -8, 1936, 1056" FilePath="[In_userpathsga]" IconBase64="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" InformativeScreenshot="97d0c8975ad7228ce4cf5182e8ca56ec.png" Selector="&lt;wnd app='sga.exe' cls='TfMain' title='Delphi SGA - *' /&gt;" Title="Delphi SGA - IRMAOS CIOCCARI E CIA LTDA - Matriz" />
+                        </uix:NApplicationCard.TargetApp>
+                      </uix:NApplicationCard>
+                    </Sequence>
+                    <FlowStep.Next>
+                      <FlowStep x:Name="__ReferenceID3">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <av:Point x:Key="ShapeLocation">430,338.5</av:Point>
+                            <av:Size x:Key="ShapeSize">201,81</av:Size>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Sequence DisplayName="Aba Das Filiais" sap:VirtualizedContainerService.HintSize="201,81" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Application: Delphi SGA - IRMAOS CIOCCARI E CIA LTDA - Matriz" sap:VirtualizedContainerService.HintSize="484,760" sap2010:WorkflowViewState.IdRef="NApplicationCard_5" OpenMode="Never" ScopeGuid="de023508-2f01-4fb4-a42b-0abc2d8d2a55" Version="V2">
+                            <uix:NApplicationCard.Body>
+                              <ActivityAction x:TypeArguments="x:Object">
+                                <ActivityAction.Argument>
+                                  <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                                </ActivityAction.Argument>
+                                <Sequence DisplayName="Fazer" sap:VirtualizedContainerService.HintSize="450,469" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <uix:NClick ActivateBefore="True" ClickType="Single" CursorMotionType="Smooth" DelayAfter="0.4" DisplayName="Click 'Principal'" sap:VirtualizedContainerService.HintSize="388,157" sap2010:WorkflowViewState.IdRef="NClick_9" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="de023508-2f01-4fb4-a42b-0abc2d8d2a55" Version="V3">
+                                    <uix:NClick.Target>
+                                      <uix:TargetAnchorable CvTextArgument="Principal" CvType="Text" DesignTimeRectangle="8, 31, 60, 19" DesignTimeScaleFactor="1" FriendlyName="'Principal'" FullSelectorArgument="&lt;ctrl automationid='MenuBar' name='Aplicativo' role='menu bar' /&gt;&lt;ctrl name='Principal' role='menu item' /&gt;" FuzzySelectorArgument="&lt;ctrl automationid='MenuBar' name='Aplicativo' role='menu bar' /&gt;&lt;ctrl name='Principal' role='menu item' automationid='' check:text='Principal' /&gt;" Guid="5b8e1743-4dec-4973-8c79-f59630467dab" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAEAAAAAXCAYAAAC74kmRAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAE9SURBVFhH7VTRsYQgDHwNUwdtpA3KoAs/HRvIM7JKRMTDm9MP2BlmDLCSXUj+VnCjgPxuQDcAcXOA/G5ANwBxc4D8KwM8kzFstmHZDVhKMTi2pfUrfMtfcv2cD/mfGBB/OjjLxjq+neNP8YABtYc8i8cNCN9E86swNEfHNedoKx+7y2xgZ2NpkZe5DN9LWRz5niLXBLLMKv41IP+bEpA1nVgqQCXnxQgxSRDE7w0RZPjrWaf9IeXk9uQB+bVNcBUhSA8sJaPiRYz+z4oSf56Zbz1ednxZsTEfOSVAfm0JaKRrJQEqvmVAeDWLATu+zJ9xyoD8FwyoKIFtjxYtt58tjfTMMiD/DQMEEsfSOmuCocHqPQLVQC0x/fYFvIU6MXcA+d2AbgDi5gD5wYBpmpobkB8MGMexuQH5rZYA8z9GEk/VnNq0MgAAAABJRU5ErkJggg==" InformativeScreenshot="ddf0178719ce39cc254a8a318dd6c969.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='TfMain' title='Delphi SGA - *' /&gt;" SearchSteps="Selector, FuzzySelector, Image, CV" Version="V2" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                                    </uix:NClick.Target>
+                                  </uix:NClick>
+                                  <uix:NClick ActivateBefore="True" ClickType="Single" CursorMotionType="Smooth" DelayAfter="0.4" DisplayName="Click 'C. Empresa/Filial Ativa'" sap:VirtualizedContainerService.HintSize="388,157" sap2010:WorkflowViewState.IdRef="NClick_10" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="de023508-2f01-4fb4-a42b-0abc2d8d2a55" Version="V3">
+                                    <uix:NClick.Target>
+                                      <uix:TargetAnchorable DesignTimeRectangle="3, 47, 251, 22" DesignTimeScaleFactor="1" FriendlyName="'C. Empresa/Filial Ativa'" FullSelectorArgument="&lt;ctrl name='Principal' role='popup menu' /&gt;&lt;ctrl automationid='62' /&gt;" FuzzySelectorArgument="&lt;ctrl name='Principal' role='popup menu' /&gt;&lt;ctrl automationid='62' role='menu item' check:text='C. Empresa/Filial Ativa' /&gt;" Guid="908b6651-b412-4cd9-b9e5-78432f400802" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAP8AAAAaCAYAAAB4gYr7AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALTSURBVHhe7ZnbccQgDEVdlfuhGxfjXtzKjhsgSDwsZGQ7H9mwy/04ExDi5dEVsJn2fffE6/V6K3leAMD/APEDMCgQPwCDAvEDMCgQPwCDAvEDMCgQPwCDAvEDMCgdin/zyzz5aUrMi9+afpnVu+ybcGvLr1NW5ye3hvJ5H/Oy+X1b/DzNftnIn3xSubJbCP9m++5XF+bi+dvtzKO5wKfRl/g5yJR4g225FPN9gPcLJbq89if7+O1eb/zpe8/Ou7KGzCd/U/CUjsQfT/zfn9ofHKgkvnLqvl/82zLz7SL/Pdog/hHoR/x86ju/avstVqAm+xpvE/k5QIFeXasNX93mHPVL60s3lDhOXnP9XMlJjK/V2Vddr2ktR7K72QfbrbI1jzUmIW4dfAPIzyvqo8fK4zQSND1bUt+rvYL+6Ev8t+/7FipYixiTPY9JQRrqRdRcN3xZ3FJkjUSRBRXG4bbydk/2E6of12WyS2sQRJHJflZZ8sQnUH1v+fwgdD9RV/skwVfJQPtXdtAT33/yPwnoxhhHUKs2XmctUhZDsh9JIpGSTkSMk5NG8T2v4Wy/WHNzHmvM48ov64eodT89r0iaMmFbewVd8sVv/qsA1nXdJtei2m6SVH5WcN/KV56u+qQl9BpadqNsznM1ZhapRIi66lfXc+KoEoi5BtArHYk/kE6OKgGEoIq/9l8F8hP7VZ3K4tSuArnVr3HCC4ooaD+tpwSVT08EPU/LbpSteawxpX/hIuHpOs3B/yXI3yhgrgH0Sl/iJzhwxGlUgtQIZLYL/0AU5k0AV/VYjj/qxTGOBKT7BfQaScgpcUXkCZhs4l9qlByqBMc05jnZrXJ7HmtMetK0khffWlJSKj/ecV2Pk+arEpi1BtAr/Yn/X2iL5G8Ic51OXQDeD8TPvFP8APQBxM9A/GA8IH4ABgXiB2BQIH4ABgXiB2BQIH4ABgXiB2BIdv8DaSQlbys27BMAAAAASUVORK5CYII=" InformativeScreenshot="9ca444bf6a23e2606275182fdd180478.png" ScopeSelectorArgument="&lt;wnd app='sga.exe' cls='#32768' idx='*' /&gt;" SearchSteps="Selector, FuzzySelector, Image" Version="V2" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                                    </uix:NClick.Target>
+                                  </uix:NClick>
+                                </Sequence>
+                              </ActivityAction>
+                            </uix:NApplicationCard.Body>
+                            <uix:NApplicationCard.TargetApp>
+                              <uix:TargetApp Area="-8, -8, 1936, 1056" FilePath="[In_UserPathSGA]" IconBase64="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" InformativeScreenshot="a645342f3e54a597d961da862555a35d.png" Selector="&lt;wnd app='sga.exe' cls='TfMain' title='Delphi SGA - *' /&gt;" Title="Delphi SGA - IRMAOS CIOCCARI E CIA LTDA - Matriz" />
+                            </uix:NApplicationCard.TargetApp>
+                          </uix:NApplicationCard>
+                        </Sequence>
+                      </FlowStep>
+                    </FlowStep.Next>
+                  </FlowStep>
+                </FlowStep.Next>
+              </FlowStep>
+            </FlowStep.Next>
+          </FlowStep>
+        </FlowStep.Next>
+      </FlowStep>
+      <x:Reference>__ReferenceID0</x:Reference>
+      <x:Reference>__ReferenceID1</x:Reference>
+      <x:Reference>__ReferenceID2</x:Reference>
+      <x:Reference>__ReferenceID3</x:Reference>
+    </Flowchart>
+  </Sequence>
+</Activity>

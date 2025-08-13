@@ -1,0 +1,105 @@
+{
+  "Workflows": [
+    {
+      "Path": null,
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": null,
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Painel.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "P06&Sequence_165",
+        "C1&Sequence_160",
+        "C5&Sequence_161",
+        "i1&Sequence_149",
+        "Carga06&Sequence_131",
+        "P05&Sequence_131",
+        "Carga05&Sequence_131",
+        "Placa05&Sequence_131",
+        "P04&Sequence_131",
+        "Placa04&Sequence_131",
+        "Carga04&Sequence_131",
+        "P03&Sequence_131",
+        "Placa03&Sequence_131",
+        "Carga03&Sequence_131",
+        "P02&Sequence_131",
+        "Placa02&Sequence_131",
+        "Carga02&Sequence_131",
+        "P01&Sequence_131",
+        "Placa01&Sequence_131",
+        "Carga01&Sequence_131",
+        "Pedido&Sequence_131",
+        "HrInicioProjeto&Sequence_131",
+        "Hrfinal&Sequence_131",
+        "HrInicio&Sequence_131",
+        "Iniciar&Sequence_131",
+        "total&Sequence_131",
+        "TotalTN&Sequence_131",
+        "Placa06&Sequence_131",
+        "C1&Sequence_88",
+        "C1&Sequence_136",
+        "C2&Sequence_135",
+        "C1&Sequence_140",
+        "C3&Sequence_139",
+        "C1&Sequence_144",
+        "C4&Sequence_143",
+        "C1&Sequence_148",
+        "C5&Sequence_147"
+      ],
+      "ArgumentsSectionElementsOrder": [],
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Inicio da nota.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "cInicio&Sequence_15"
+      ],
+      "ArgumentsSectionElementsOrder": [],
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Final da nota.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "cMDF&Sequence_148",
+        "cMDF&Sequence_149",
+        "cMDF&Sequence_139",
+        "cMDF&Sequence_140",
+        "cMDF&Sequence_135",
+        "cMDF&Sequence_129",
+        "cMDF&Sequence_123",
+        "cMDF&Sequence_122",
+        "vDomfeliciano&Sequence_52",
+        "vDomfeliciano&Sequence_78",
+        "verificarNota&Sequence_67",
+        "VerificaRNTRC&Sequence_103",
+        "VerificaRNTRC&Sequence_100",
+        "VerificaRNTRC&Sequence_104"
+      ],
+      "ArgumentsSectionElementsOrder": [],
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Meio da nota.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "vOutroCarregamento&Sequence_12",
+        "c1&Sequence_1",
+        "c2&Sequence_1",
+        "c3&Sequence_1",
+        "c5&Sequence_20"
+      ],
+      "ArgumentsSectionElementsOrder": [],
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    }
+  ]
+}

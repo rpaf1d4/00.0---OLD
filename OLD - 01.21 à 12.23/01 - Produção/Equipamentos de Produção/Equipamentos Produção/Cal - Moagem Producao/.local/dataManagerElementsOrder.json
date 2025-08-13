@@ -1,0 +1,52 @@
+{
+  "Workflows": [
+    {
+      "Path": null,
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": null,
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Moagem Producao.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "ValueBD&Sequence_1",
+        "Fct&Sequence_1",
+        "Key&Sequence_1",
+        "_1_HrFinal&Sequence_1",
+        "_1_HrInicio&Sequence_1",
+        "Evento1&Sequence_1",
+        "Arquivo&Sequence_1",
+        "cRef&Sequence_1",
+        "cID&Sequence_1",
+        "Operador&Sequence_11",
+        "Equipamento&Sequence_11",
+        "Encarregado&Sequence_11",
+        "DataInicial&Sequence_11",
+        "HoraInicial&Sequence_11",
+        "DataFinal&Sequence_11",
+        "HoraFinal&Sequence_11",
+        "Configuracao&Sequence_11",
+        "HorimetroFinal&Sequence_11",
+        "Producao&Sequence_11",
+        "Referencia&Sequence_11",
+        "Linha&Sequence_11",
+        "ID&Sequence_11",
+        "cHorimetro&Sequence_49",
+        "cHorimetro&Sequence_48",
+        "cHorimetroMenor&Sequence_48",
+        "cHorimetroPost&Sequence_48",
+        "C1&Sequence_22",
+        "C2&Sequence_22",
+        "C3&Sequence_22",
+        "cEvento&Sequence_45",
+        "Res&Sequence_41"
+      ],
+      "ArgumentsSectionElementsOrder": [],
+      "ConstantsSectionElementsOrder": null,
+      "AddedNamespaces": null
+    }
+  ]
+}
